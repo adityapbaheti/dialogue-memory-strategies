@@ -27,3 +27,25 @@ def extract_turns_blended_skill(dialogue_sample):
     
     return turns
 
+def extract_turns_multiwoz(dialogue_sample):
+    """Extract conversation turns from MultiWOZ dataset."""
+    turns = []
+    
+    try:
+        # MultiWOZ has 'turns' field with 'utterance' in each turn
+        if 'turns' in dialogue_sample:
+            for turn in dialogue_sample['turns']:
+                if 'utterance' in turn and turn['utterance']:
+                    turns.append(turn['utterance'].strip())
+        # Alternative structure: direct dialogue field
+        elif 'dialogue' in dialogue_sample:
+            for turn in dialogue_sample['dialogue']:
+                if isinstance(turn, dict) and 'text' in turn:
+                    turns.append(turn['text'].strip())
+                elif isinstance(turn, str):
+                    turns.append(turn.strip())
+    except Exception as e:
+        logger.warning(f"Error extracting MultiWOZ turns: {e}")
+    
+    return turns
+
