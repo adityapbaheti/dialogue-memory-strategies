@@ -49,3 +49,23 @@ def extract_turns_multiwoz(dialogue_sample):
     
     return turns
 
+def extract_turns_daily_dialog(dialogue_sample):
+    """Extract conversation turns from DailyDialog dataset."""
+    turns = []
+    
+    try:
+        # DailyDialog has 'dialog' field which is a list of utterances
+        if 'dialog' in dialogue_sample:
+            for utterance in dialogue_sample['dialog']:
+                if utterance and len(utterance.strip()) > 0:
+                    turns.append(utterance.strip())
+        # Alternative: 'dialogue' field
+        elif 'dialogue' in dialogue_sample:
+            for utterance in dialogue_sample['dialogue']:
+                if utterance and len(utterance.strip()) > 0:
+                    turns.append(utterance.strip())
+    except Exception as e:
+        logger.warning(f"Error extracting DailyDialog turns: {e}")
+    
+    return turns
+
