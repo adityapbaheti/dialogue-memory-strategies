@@ -50,3 +50,21 @@ def set_global_seed(seed):
         torch.backends.cudnn.deterministic = True
         torch.backends.cudnn.benchmark = False
 
+def build_model_input_text(tokenizer, context):
+    """Build input text for both chat and non-chat causal models."""
+    if hasattr(tokenizer, "apply_chat_template") and tokenizer.chat_template:
+        messages = [
+            {"role": "system", "content": "You are a helpful assistant in a dialogue experiment."},
+            {
+                "role": "user",
+                "content": (
+                    "Given this conversation context, generate the next assistant reply.\n\n"
+                    f"{context}"
+                )
+            }
+        ]
+        return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+
+    eos_token = tokenizer.eos_token if tokenizer.eos_token is not None else ""
+    return context + eos_token
+
