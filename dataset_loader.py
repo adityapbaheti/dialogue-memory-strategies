@@ -69,3 +69,27 @@ def extract_turns_daily_dialog(dialogue_sample):
     
     return turns
 
+def extract_turns_convai(dialogue_sample):
+    """Extract conversation turns from ConvAI dataset."""
+    turns = []
+    
+    try:
+        # ConvAI typically has 'dialog' or 'thread' structure
+        if 'dialog' in dialogue_sample:
+            for turn in dialogue_sample['dialog']:
+                if isinstance(turn, dict):
+                    # Look for 'text' or 'utterance' field
+                    text = turn.get('text') or turn.get('utterance')
+                    if text:
+                        turns.append(text.strip())
+                elif isinstance(turn, str) and turn.strip():
+                    turns.append(turn.strip())
+        elif 'thread' in dialogue_sample:
+            for message in dialogue_sample['thread']:
+                if isinstance(message, str) and message.strip():
+                    turns.append(message.strip())
+    except Exception as e:
+        logger.warning(f"Error extracting ConvAI turns: {e}")
+    
+    return turns
+
