@@ -68,3 +68,19 @@ def build_model_input_text(tokenizer, context):
     eos_token = tokenizer.eos_token if tokenizer.eos_token is not None else ""
     return context + eos_token
 
+def build_conversation_turns(dialogue_sample):
+    """Extract conversation turns from a dialogue sample."""
+    turns = []
+    
+    # Start with previous utterances if available
+    if dialogue_sample.get("previous_utterance"):
+        for utterance in dialogue_sample["previous_utterance"]:
+            turns.append(utterance)
+    
+    # Add free messages as turns
+    if dialogue_sample.get("free_messages"):
+        for message in dialogue_sample["free_messages"]:
+            turns.append(message)
+    
+    return turns
+
