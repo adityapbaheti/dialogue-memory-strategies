@@ -84,3 +84,56 @@ def build_conversation_turns(dialogue_sample):
     
     return turns
 
+def generate_response(
+    model,
+    tokenizer,
+    context,
+    max_new_tokens,
+    device='cpu',
+    context_char_limit=1200,
+    model_input_max_length=512
+):
+    """Generate a response given a context with safety limits."""
+    try:
+        # Limit context length to prevent issues
+        if len(context) > context_char_limit:
+            context = context[-context_char_limit:]
+        
+        input_text = build_model_input_text(tokenizer, context)
+        model_inputs = tokenizer(
+            input_text,
+            return_tensors='pt',
+            truncation=True,
+            max_length=model_input_max_length
+        )
+        input_ids = model_inputs["input_ids"].to(device)
+        attention_mask = model_inputs.get("attention_mask")
+        if attention_mask is not None:
+            attention_mask = attention_mask.to(device)
+        
+        # Very aggressive limits to prevent hanging
+        safe_max_tokens = max(1, min(max_new_tokens, 64))
+        
+        with torch.no_grad():
+            generated_ids = model.generate(
+                input_ids,
+                attention_mask=attention_mask,
+                max_new_tokens=safe_max_tokens,
+                pad_token_id=tokenizer.eos_token_id,
+                eos_token_id=tokenizer.eos_token_id,
+                do_sample=False,  # Greedy decoding
+                num_beams=1,
+                no_repeat_ngram_size=2  # Prevent repetition
+            )
+        
+        # Extract only the new tokens
+        new_tokens = generated_ids[:, input_ids.shape[-1]:]
+        response = tokenizer.decode(new_tokens[0], skip_special_tokens=True)
+        # Limit response length
+        if len(response) > 100:
+            response = response[:100]
+        return response.strip()
+    except Exception as e:
+        logger.error(f"Error generating response: {e}")
+        return ""
+
