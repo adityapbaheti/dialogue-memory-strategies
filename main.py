@@ -137,3 +137,15 @@ def generate_response(
         logger.error(f"Error generating response: {e}")
         return ""
 
+def generate_responses_batch(
+    model,
+    tokenizer,
+    contexts_by_method,
+    max_new_tokens,
+    device='cpu',
+    context_char_limit=1200,
+    model_input_max_length=512
+):
+    """Generate responses for multiple contexts in a single batched forward pass."""
+    methods = list(contexts_by_method.keys())
+    trimmed_contexts = []
