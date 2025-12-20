@@ -149,3 +149,51 @@ def generate_responses_batch(
     """Generate responses for multiple contexts in a single batched forward pass."""
     methods = list(contexts_by_method.keys())
     trimmed_contexts = []
+    for method in methods:
+        context = contexts_by_method[method]
+        if len(context) > context_char_limit:
+            context = context[-context_char_limit:]
+        trimmed_contexts.append(context)
+
+    safe_max_tokens = max(1, min(max_new_tokens, 64))
+
+    try:
+        input_texts = [build_model_input_text(tokenizer, ctx) for ctx in trimmed_contexts]
+        model_inputs = tokenizer(
+            input_texts,
+            return_tensors='pt',
+            padding=True,
+            truncation=True,
+            max_length=model_input_max_length
+        )
+        input_ids = model_inputs["input_ids"].to(device)
+        attention_mask = model_inputs.get("attention_mask")
+        if attention_mask is not None:
+            attention_mask = attention_mask.to(device)
+
+        with torch.no_grad():
+            generated_ids = model.generate(
+                input_ids,
+                attention_mask=attention_mask,
+                max_new_tokens=safe_max_tokens,
+                pad_token_id=tokenizer.eos_token_id,
+                eos_token_id=tokenizer.eos_token_id,
+                do_sample=False,
+                num_beams=1,
+                no_repeat_ngram_size=2
+            )
+
+        responses = {}
+        for idx, method in enumerate(methods):
+            if attention_mask is not None:
+                prompt_len = int(attention_mask[idx].sum().item())
+            else:
+                prompt_len = input_ids.shape[-1]
+            new_tokens = generated_ids[idx, prompt_len:]
+            response = tokenizer.decode(new_tokens, skip_special_tokens=True)
+            if len(response) > 100:
+                response = response[:100]
+            responses[method] = response.strip()
+        return responses
+    except Exception as e:
+        logger.warning(f"Batch generation failed, falling back to single generation: {e}")
