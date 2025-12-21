@@ -93,3 +93,16 @@ def extract_turns_convai(dialogue_sample):
     
     return turns
 
+def load_dialogue_dataset(dataset_name, split='train[:100]'):
+    """
+    Load a dialogue dataset and return it with appropriate extraction method.
+    
+    Args:
+        dataset_name: Name of the dataset (e.g., 'blended_skill_talk', 'multi_woz_v22', 'daily_dialog')
+        split: Dataset split to load (e.g., 'train[:100]')
+    
+    Returns:
+        tuple: (dataset, extraction_function)
+    """
+    logger.info(f"Loading dataset: {dataset_name}, split: {split}")
+    
