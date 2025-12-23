@@ -197,3 +197,16 @@ def generate_responses_batch(
         return responses
     except Exception as e:
         logger.warning(f"Batch generation failed, falling back to single generation: {e}")
+        fallback = {}
+        for method, context in contexts_by_method.items():
+            fallback[method] = generate_response(
+                model,
+                tokenizer,
+                context,
+                max_new_tokens,
+                device,
+                context_char_limit=context_char_limit,
+                model_input_max_length=model_input_max_length
+            )
+        return fallback
+
