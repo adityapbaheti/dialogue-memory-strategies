@@ -106,3 +106,35 @@ def load_dialogue_dataset(dataset_name, split='train[:100]'):
     """
     logger.info(f"Loading dataset: {dataset_name}, split: {split}")
     
+    try:
+        if dataset_name == 'blended_skill_talk':
+            dataset = load_dataset('blended_skill_talk', split=split)
+            return dataset, extract_turns_blended_skill
+        
+        elif dataset_name in ['multi_woz_v22', 'multiwoz']:
+            # MultiWOZ v2.2 is the latest version
+            dataset = load_dataset('multi_woz_v22', split=split)
+            return dataset, extract_turns_multiwoz
+        
+        elif dataset_name == 'daily_dialog':
+            dataset = load_dataset('daily_dialog', split=split)
+            return dataset, extract_turns_daily_dialog
+        
+        elif dataset_name in ['conv_ai', 'convai', 'convai2']:
+            # ConvAI2 is available on HuggingFace
+            dataset = load_dataset('conv_ai_2', split=split)
+            return dataset, extract_turns_convai
+        
+        else:
+            logger.error(f"Unknown dataset: {dataset_name}")
+            # Fallback to blended_skill_talk
+            logger.info("Falling back to blended_skill_talk dataset")
+            dataset = load_dataset('blended_skill_talk', split=split)
+            return dataset, extract_turns_blended_skill
+    
+    except Exception as e:
+        logger.error(f"Error loading dataset {dataset_name}: {e}")
+        logger.info("Falling back to blended_skill_talk dataset")
+        dataset = load_dataset('blended_skill_talk', split=split)
+        return dataset, extract_turns_blended_skill
+
