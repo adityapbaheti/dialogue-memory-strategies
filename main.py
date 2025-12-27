@@ -210,3 +210,21 @@ def generate_responses_batch(
             )
         return fallback
 
+def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=None):
+    """Run experiment comparing different memory management methods."""
+    logger.info(f"Starting experiment: {exp_config.get('experiment_name', 'default_experiment')}")
+
+    conv_tokenizer, conv_model, summarizer, ssa_model, nlp = models
+    context_char_limit = int(exp_config.get('context_char_limit', 1200))
+    model_input_max_length = int(exp_config.get('model_input_max_length', 512))
+
+    # Initialize score tracking
+    all_scores = {
+        'sliding_window': [],
+        'summarization': [],
+        'full_history': [],
+        'entity_extraction': [],
+        'keyword_extraction': [],
+        'adaptive_router': []
+    }
+    
