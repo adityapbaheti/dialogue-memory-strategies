@@ -138,3 +138,21 @@ def load_dialogue_dataset(dataset_name, split='train[:100]'):
         dataset = load_dataset('blended_skill_talk', split=split)
         return dataset, extract_turns_blended_skill
 
+def get_conversation_turns(dialogue_sample, extraction_func):
+    """
+    Extract turns from a dialogue sample using the provided extraction function.
+    
+    Args:
+        dialogue_sample: A single dialogue sample from the dataset
+        extraction_func: Function to extract turns from this dataset format
+    
+    Returns:
+        list: List of conversation turns (strings)
+    """
+    turns = extraction_func(dialogue_sample)
+    
+    # Filter out empty or very short turns
+    turns = [t for t in turns if len(t) > 2]
+    
+    return turns
+
