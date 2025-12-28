@@ -228,3 +228,22 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
         'adaptive_router': []
     }
     
+    # Track turn-by-turn performance for analysis
+    turn_by_turn_scores = {
+        'sliding_window': [],
+        'summarization': [],
+        'full_history': [],
+        'entity_extraction': [],
+        'keyword_extraction': [],
+        'adaptive_router': []
+    }
+    
+    turn_timings = {
+        'sliding_window': [],
+        'summarization': [],
+        'full_history': [],
+        'entity_extraction': [],
+        'keyword_extraction': [],
+        'adaptive_router': []
+    }
+
