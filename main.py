@@ -247,3 +247,15 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
         'adaptive_router': []
     }
 
+    # Initialize evaluation tools
+    rouge_scorer_instance = rouge_scorer.RougeScorer(['rouge1', 'rouge2', 'rougeL'], use_stemmer=True)
+    stop_words = set(stopwords.words('english'))
+    
+    # Process conversations from dataset
+    conversations_processed = 0
+    total_turns_processed = 0
+    
+    for dialogue_idx, dialogue_sample in enumerate(dataset):
+        if conversations_processed >= exp_config.get('max_conversations', 10):
+            break
+
