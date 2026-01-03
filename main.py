@@ -259,3 +259,16 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
         if conversations_processed >= exp_config.get('max_conversations', 10):
             break
 
+        # Build conversation turns from this dialogue
+        conversation_turns = build_conversation_turns(dialogue_sample)
+        
+        if len(conversation_turns) < 2:
+            continue
+
+        logger.info(f"Processing conversation {conversations_processed + 1}, {len(conversation_turns)} turns")
+        
+        # Simulate multi-turn conversation
+        conversation_history = []
+        summary_cache = ""
+        summary_last_updated_turn = -1
+        
