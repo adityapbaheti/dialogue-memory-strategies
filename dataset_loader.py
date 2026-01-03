@@ -156,3 +156,17 @@ def get_conversation_turns(dialogue_sample, extraction_func):
     
     return turns
 
+def preprocess_and_clean_dataset(dataset, extraction_func, max_conversations=100, min_turns=3):
+    """
+    Preprocess and clean dataset according to diagram workflow:
+    "Preprocessing & Cleaning (Filter noise, normalize turns)"
+    
+    Args:
+        dataset: HuggingFace dataset
+        extraction_func: Function to extract turns
+        max_conversations: Maximum number of conversations to process
+        min_turns: Minimum number of turns required for a conversation
+    
+    Returns:
+        list: List of cleaned conversation turn lists
+    """
