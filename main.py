@@ -272,3 +272,15 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
         summary_cache = ""
         summary_last_updated_turn = -1
         
+        for turn_idx in range(1, min(len(conversation_turns), exp_config.get('max_turns_per_conversation', 20))):
+            # Add current turn to history
+            current_turn = conversation_turns[turn_idx]
+            conversation_history.append(current_turn)
+            
+            # Ground truth is the current turn
+            ground_truth = current_turn
+            gt_embedding = None
+            
+            # Context is everything before current turn
+            history_for_context = conversation_history[:-1]
+            
