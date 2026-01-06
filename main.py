@@ -284,3 +284,15 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
             # Context is everything before current turn
             history_for_context = conversation_history[:-1]
             
+            if len(history_for_context) == 0:
+                continue
+            
+            if turn_idx % 5 == 0 or turn_idx == 1:  # Log every 5th turn to reduce output
+                logger.info(f"  Turn {turn_idx + 1}/{len(conversation_turns)}: Testing memory methods")
+            
+            # Method 1: Sliding Window (context build only)
+            sw_start = time.time()
+            window_size = exp_config['window_size']
+            sliding_context = " ".join(history_for_context[-window_size:])
+            sw_time = time.time() - sw_start
+            
