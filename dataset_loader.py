@@ -170,3 +170,17 @@ def preprocess_and_clean_dataset(dataset, extraction_func, max_conversations=100
     Returns:
         list: List of cleaned conversation turn lists
     """
+    logger.info("Preprocessing and cleaning dataset...")
+    cleaned_conversations = []
+    processed_count = 0
+    
+    for dialogue_sample in dataset:
+        if processed_count >= max_conversations:
+            break
+        
+        turns = get_conversation_turns(dialogue_sample, extraction_func)
+        
+        # Filter: must have minimum turns
+        if len(turns) < min_turns:
+            continue
+        
