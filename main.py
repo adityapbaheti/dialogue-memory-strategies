@@ -296,3 +296,29 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
             sliding_context = " ".join(history_for_context[-window_size:])
             sw_time = time.time() - sw_start
             
+            # Method 2: Summarization (cached, periodic updates)
+            sum_start = time.time()
+            if len(history_for_context) > exp_config['context_window_size']:
+                full_history_text = " ".join(history_for_context)
+                # Aggressively limit text length to prevent hanging
+                if len(full_history_text) > 300:
+                    full_history_text = full_history_text[-300:]  # Take last 300 chars
+                try:
+                    update_every = max(1, exp_config.get('summary_update_every', 2))
+                    should_update_summary = (
+                        summary_cache == "" or
+                        (turn_idx - summary_last_updated_turn) >= update_every
+                    )
+                    if should_update_summary:
+                        summary_result = summarizer(
+                            full_history_text,
+                            max_length=20,  # Very short summary
+                            min_length=5,
+                            do_sample=False,
+                            truncation=True
+                        )
+                        summary_cache = summary_result[0]['summary_text']
+                        summary_last_updated_turn = turn_idx
+                    summary_context = summary_cache
+                except Exception as e:
+                    logger.warning(f"Summarization failed: {e}, using sliding window")
