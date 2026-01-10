@@ -322,3 +322,15 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
                     summary_context = summary_cache
                 except Exception as e:
                     logger.warning(f"Summarization failed: {e}, using sliding window")
+                    summary_context = sliding_context
+            else:
+                summary_context = sliding_context
+            sum_time = time.time() - sum_start
+            
+            # Method 3: Full History (with truncation, context build only)
+            fh_start = time.time()
+            full_history_text = " ".join(history_for_context)
+            # Limit text length before encoding
+            if len(full_history_text) > 1000:
+                full_history_text = full_history_text[-1000:]
+            full_history_limit = min(exp_config['max_history_tokens'], model_input_max_length)
