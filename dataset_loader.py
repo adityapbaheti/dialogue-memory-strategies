@@ -184,3 +184,15 @@ def preprocess_and_clean_dataset(dataset, extraction_func, max_conversations=100
         if len(turns) < min_turns:
             continue
         
+        # Clean and normalize each turn
+        cleaned_turns = []
+        for turn in turns:
+            # Remove excessive whitespace
+            cleaned_turn = ' '.join(turn.split())
+            
+            # Skip if turn is too short after cleaning
+            if len(cleaned_turn) < 3:
+                continue
+            
+            cleaned_turns.append(cleaned_turn)
+        
