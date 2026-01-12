@@ -46,6 +46,28 @@ EXTENDED_CONFIG = {
     'verbose': True
 }
 
+# Maximum conversation length configuration
+MAX_LENGTH_CONFIG = {
+    'model_name': 'TinyLlama/TinyLlama-1.1B-Chat-v1.0',  # Modern small instruction model
+    'summarizer_model': 'sshleifer/distilbart-cnn-6-6',
+    'embedding_model': 'all-MiniLM-L6-v2',
+    'dataset_name': 'blended_skill_talk',
+    'dataset_split': 'train[:100]',
+    'max_conversations': 100,
+    'max_turns_per_conversation': 50,  # Maximum turns per conversation
+    'context_window_size': 10,  # Larger context window for longer context
+    'window_size': 7,  # Larger sliding window
+    'max_history_tokens': 1024,  # More tokens for full history
+    'top_keywords': 50,  # More keywords
+    'summarization_max_length': 200,
+    'summarization_min_length': 50,
+    'response_max_new_tokens': 100,
+    'evaluation_metrics': ['ssa', 'bleu', 'rouge'],
+    'experiment_name': 'maximum_length_conversation_analysis',
+    'results_file': 'max_length_experiment_results.json',
+    'verbose': True
+}
+
 # Lightweight configuration for quick tests
 LIGHT_CONFIG = {
     'model_name': 'TinyLlama/TinyLlama-1.1B-Chat-v1.0',
