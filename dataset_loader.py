@@ -196,3 +196,11 @@ def preprocess_and_clean_dataset(dataset, extraction_func, max_conversations=100
             
             cleaned_turns.append(cleaned_turn)
         
+        # Only add if we still have enough turns after cleaning
+        if len(cleaned_turns) >= min_turns:
+            cleaned_conversations.append(cleaned_turns)
+            processed_count += 1
+    
+    logger.info(f"Preprocessed {len(cleaned_conversations)} conversations from dataset")
+    return cleaned_conversations
+
