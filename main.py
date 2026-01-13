@@ -334,3 +334,16 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
             if len(full_history_text) > 1000:
                 full_history_text = full_history_text[-1000:]
             full_history_limit = min(exp_config['max_history_tokens'], model_input_max_length)
+            encoded = conv_tokenizer.encode(
+                full_history_text,
+                return_tensors='pt',
+                truncation=True,
+                max_length=full_history_limit
+            )
+            if encoded.shape[1] > full_history_limit:
+                truncated = encoded[:, -full_history_limit:]
+                full_context = conv_tokenizer.decode(truncated[0], skip_special_tokens=True)
+            else:
+                full_context = full_history_text
+            fh_time = time.time() - fh_start
+            
