@@ -347,3 +347,19 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
                 full_context = full_history_text
             fh_time = time.time() - fh_start
             
+            # Method 4: Entity Extraction (context build only)
+            ee_start = time.time()
+            all_history_text = " ".join(history_for_context)
+            # Limit text length for spaCy processing
+            if len(all_history_text) > 1000:
+                all_history_text = all_history_text[-1000:]
+            try:
+                doc = nlp(all_history_text)
+                entities = [ent.text for ent in doc.ents if ent.label_ in ["PERSON", "ORG", "GPE", "NORP", "PRODUCT", "EVENT", "LOC"]]
+                unique_entities = list(dict.fromkeys(entities))[:10]  # Limit entities
+                if unique_entities:
+                    entity_context = "Key entities: " + ", ".join(unique_entities) + ". Recent context: " + sliding_context
+                else:
+                    entity_context = sliding_context
+            except Exception as e:
+                logger.warning(f"Entity extraction failed: {e}, using sliding window")
