@@ -363,3 +363,24 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
                     entity_context = sliding_context
             except Exception as e:
                 logger.warning(f"Entity extraction failed: {e}, using sliding window")
+                entity_context = sliding_context
+            ee_time = time.time() - ee_start
+            
+            # Method 5: Keyword Extraction (context build only)
+            kw_start = time.time()
+            try:
+                # Limit text length for keyword extraction
+                kw_text = all_history_text
+                if len(kw_text) > 1000:
+                    kw_text = kw_text[-1000:]
+                word_tokens = word_tokenize(kw_text.lower())
+                keywords = [w for w in word_tokens if w not in stop_words and w.isalpha() and len(w) > 2]
+                # Count frequency and get top keywords
+                keyword_counts = Counter(keywords)
+                top_keywords = [word for word, _ in keyword_counts.most_common(min(exp_config['top_keywords'], 10))]
+                if top_keywords:
+                    keyword_context = "Keywords: " + ", ".join(top_keywords) + ". Recent context: " + sliding_context
+                else:
+                    keyword_context = sliding_context
+            except Exception as e:
+                logger.warning(f"Keyword extraction failed: {e}, using sliding window")
