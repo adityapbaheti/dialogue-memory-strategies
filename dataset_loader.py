@@ -204,3 +204,16 @@ def preprocess_and_clean_dataset(dataset, extraction_func, max_conversations=100
     logger.info(f"Preprocessed {len(cleaned_conversations)} conversations from dataset")
     return cleaned_conversations
 
+# Example usage and testing
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
+    
+    # Test each dataset
+    datasets_to_test = [
+        ('blended_skill_talk', 'train[:5]'),
+        ('multi_woz_v22', 'train[:5]'),
+        ('daily_dialog', 'train[:5]'),
+    ]
+    
+    for dataset_name, split in datasets_to_test:
+        print(f"\n{'='*60}")
