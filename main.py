@@ -384,3 +384,20 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
                     keyword_context = sliding_context
             except Exception as e:
                 logger.warning(f"Keyword extraction failed: {e}, using sliding window")
+                keyword_context = sliding_context
+            kw_time = time.time() - kw_start
+            
+            # Single batched generation for all memory methods
+            batched_contexts = {
+                'sliding_window': sliding_context,
+                'summarization': summary_context,
+                'full_history': full_context,
+                'entity_extraction': entity_context,
+                'keyword_extraction': keyword_context
+            }
+            adaptive_context, _router_meta = build_adaptive_router_context(
+                history_for_context,
+                batched_contexts,
+                turn_idx + 1,
+                exp_config
+            )
