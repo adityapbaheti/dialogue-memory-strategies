@@ -217,3 +217,18 @@ if __name__ == "__main__":
     
     for dataset_name, split in datasets_to_test:
         print(f"\n{'='*60}")
+        print(f"Testing dataset: {dataset_name}")
+        print(f"{'='*60}")
+        
+        try:
+            dataset, extract_func = load_dialogue_dataset(dataset_name, split)
+            conversations = preprocess_and_clean_dataset(dataset, extract_func, max_conversations=3)
+            
+            print(f"Loaded {len(conversations)} conversations")
+            for i, conv in enumerate(conversations[:2]):  # Show first 2
+                print(f"\nConversation {i+1}: {len(conv)} turns")
+                for j, turn in enumerate(conv[:5]):  # Show first 5 turns
+                    print(f"  Turn {j+1}: {turn[:80]}{'...' if len(turn) > 80 else ''}")
+        
+        except Exception as e:
+            print(f"Error testing {dataset_name}: {e}")
