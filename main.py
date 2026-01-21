@@ -401,3 +401,15 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
                 turn_idx + 1,
                 exp_config
             )
+            batched_contexts['adaptive_router'] = adaptive_context
+            gen_start = time.time()
+            responses = generate_responses_batch(
+                conv_model,
+                conv_tokenizer,
+                batched_contexts,
+                exp_config['response_max_new_tokens'],
+                device,
+                context_char_limit=context_char_limit,
+                model_input_max_length=model_input_max_length
+            )
+            shared_gen_time = time.time() - gen_start
