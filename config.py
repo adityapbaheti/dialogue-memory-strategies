@@ -90,3 +90,26 @@ LIGHT_CONFIG = {
     'verbose': True
 }
 
+# Extended multi-turn conversation analysis (aligned with research abstract)
+# Focus: Context retention, coherence, and user intent across extended interactions
+EXTENDED_MULTI_TURN_CONFIG = {
+    'model_name': 'TinyLlama/TinyLlama-1.1B-Chat-v1.0',
+    'summarizer_model': 'sshleifer/distilbart-cnn-6-6',
+    'embedding_model': 'all-MiniLM-L6-v2',
+    'dataset_name': 'blended_skill_talk',
+    'dataset_split': 'train[:75]',  # More conversations for statistical significance
+    'max_conversations': 75,  # Increased for better analysis
+    'max_turns_per_conversation': 60,  # Extended conversations to test context drift
+    'context_window_size': 10,  # Larger context window for better retention
+    'window_size': 7,  # Larger sliding window
+    'max_history_tokens': 1536,  # Extended token limit for full history method
+    'top_keywords': 40,  # More keywords for better extraction
+    'summarization_max_length': 150,  # Longer summaries for better context
+    'summarization_min_length': 40,
+    'response_max_new_tokens': 20,  # Kept low to prevent hanging
+    'evaluation_metrics': ['ssa', 'bleu', 'rouge'],
+    'experiment_name': 'extended_multiturn_analysis',
+    'results_file': 'extended_multiturn_results.txt',
+    'verbose': True
+}
+
