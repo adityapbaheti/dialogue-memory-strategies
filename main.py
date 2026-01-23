@@ -413,3 +413,18 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
                 model_input_max_length=model_input_max_length
             )
             shared_gen_time = time.time() - gen_start
+            per_method_gen_time = shared_gen_time / max(1, len(batched_contexts))
+            turn_timings['sliding_window'].append(sw_time + per_method_gen_time)
+            turn_timings['summarization'].append(sum_time + per_method_gen_time)
+            turn_timings['full_history'].append(fh_time + per_method_gen_time)
+            turn_timings['entity_extraction'].append(ee_time + per_method_gen_time)
+            turn_timings['keyword_extraction'].append(kw_time + per_method_gen_time)
+            turn_timings['adaptive_router'].append(per_method_gen_time)
+            if shared_gen_time > 5:
+                logger.warning(f"Batched generation took {shared_gen_time:.2f}s on turn {turn_idx + 1}")
+            
+            # Evaluate all responses
+            for method, response in responses.items():
+                if not response or len(response.strip()) == 0:
+                    # Empty response gets zero scores
+                    all_scores[method].append({'ssa': 0.0, 'bleu': 0.0, 'rouge': 0.0})
