@@ -428,3 +428,15 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
                 if not response or len(response.strip()) == 0:
                     # Empty response gets zero scores
                     all_scores[method].append({'ssa': 0.0, 'bleu': 0.0, 'rouge': 0.0})
+                    continue
+                
+                # SSA Score (Semantic Similarity)
+                try:
+                    if gt_embedding is None:
+                        gt_embedding = ssa_model.encode(ground_truth, convert_to_tensor=True, show_progress_bar=False)
+                    resp_embedding = ssa_model.encode(response, convert_to_tensor=True, show_progress_bar=False)
+                    ssa_score = util.pytorch_cos_sim(gt_embedding, resp_embedding).item()
+                except Exception as e:
+                    logger.warning(f"SSA calculation failed for {method}: {e}")
+                    ssa_score = 0.0
+                
