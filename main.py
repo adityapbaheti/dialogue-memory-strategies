@@ -440,3 +440,16 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
                     logger.warning(f"SSA calculation failed for {method}: {e}")
                     ssa_score = 0.0
                 
+                # BLEU Score
+                try:
+                    bleu_score = sacrebleu.sentence_bleu(response, [ground_truth]).score / 100.0
+                except Exception as e:
+                    logger.warning(f"BLEU calculation failed for {method}: {e}")
+                    bleu_score = 0.0
+                
+                # ROUGE Score
+                try:
+                    rouge_scores = rouge_scorer_instance.score(ground_truth, response)
+                    rouge_score = rouge_scores['rouge1'].fmeasure
+                except Exception as e:
+                    logger.warning(f"ROUGE calculation failed for {method}: {e}")
