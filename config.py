@@ -113,3 +113,24 @@ EXTENDED_MULTI_TURN_CONFIG = {
     'verbose': True
 }
 
+# High-turn conversation stress test - Testing memory limits at extreme lengths
+HIGH_TURN_STRESS_TEST = {
+    'model_name': 'TinyLlama/TinyLlama-1.1B-Chat-v1.0',
+    'summarizer_model': 'sshleifer/distilbart-cnn-6-6',
+    'embedding_model': 'all-MiniLM-L6-v2',
+    'dataset_name': 'blended_skill_talk',
+    'dataset_split': 'train[:100]',  # More conversations for robust data
+    'max_conversations': 100,  # Comprehensive testing
+    'max_turns_per_conversation': 80,  # Extremely long conversations
+    'context_window_size': 12,  # Very large context window
+    'window_size': 8,  # Large sliding window
+    'max_history_tokens': 2048,  # Maximum token limit
+    'top_keywords': 50,  # Maximum keywords
+    'summarization_max_length': 200,  # Very long summaries
+    'summarization_min_length': 50,
+    'response_max_new_tokens': 20,  # Kept low to prevent hanging
+    'evaluation_metrics': ['ssa', 'bleu', 'rouge'],
+    'experiment_name': 'high_turn_stress_test',
+    'results_file': 'high_turn_stress_test_results.txt',
+    'verbose': True
+}
