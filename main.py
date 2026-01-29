@@ -453,3 +453,15 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
                     rouge_score = rouge_scores['rouge1'].fmeasure
                 except Exception as e:
                     logger.warning(f"ROUGE calculation failed for {method}: {e}")
+                    rouge_score = 0.0
+                
+                score_entry = {
+                    'ssa': ssa_score,
+                    'bleu': bleu_score,
+                    'rouge': rouge_score,
+                    'turn_number': turn_idx + 1,  # Track which turn this is
+                    'turn_position': 'early' if turn_idx < 5 else ('middle' if turn_idx < 15 else 'late')
+                }
+                all_scores[method].append(score_entry)
+                turn_by_turn_scores[method].append(score_entry)
+            
