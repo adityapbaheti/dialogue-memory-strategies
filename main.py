@@ -465,3 +465,17 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
                 all_scores[method].append(score_entry)
                 turn_by_turn_scores[method].append(score_entry)
             
+            total_turns_processed += 1
+        
+        conversations_processed += 1
+    
+    # Calculate average scores
+    def calculate_averages(scores_list):
+        if not scores_list:
+            return {'ssa': 0.0, 'bleu': 0.0, 'rouge': 0.0}
+        return {
+            'ssa': sum(s['ssa'] for s in scores_list) / len(scores_list),
+            'bleu': sum(s['bleu'] for s in scores_list) / len(scores_list),
+            'rouge': sum(s['rouge'] for s in scores_list) / len(scores_list)
+        }
+    
