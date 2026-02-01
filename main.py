@@ -479,3 +479,15 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
             'rouge': sum(s['rouge'] for s in scores_list) / len(scores_list)
         }
     
+    # Calculate reliability metrics (variance, percentile gaps) as per Laban et al.
+    def calculate_reliability_metrics(scores_list, metric='ssa'):
+        if not scores_list or len(scores_list) < 2:
+            return {'variance': 0.0, 'std_dev': 0.0, 'percentile_90': 0.0, 'percentile_10': 0.0, 'unreliability': 0.0}
+        values = [s[metric] for s in scores_list]
+        sorted_values = sorted(values)
+        mean_val = sum(values) / len(values)
+        variance = sum((x - mean_val) ** 2 for x in values) / len(values)
+        std_dev = variance ** 0.5
+        percentile_90 = sorted_values[int(len(sorted_values) * 0.9)] if len(sorted_values) > 0 else 0.0
+        percentile_10 = sorted_values[int(len(sorted_values) * 0.1)] if len(sorted_values) > 0 else 0.0
+        unreliability = percentile_90 - percentile_10  # Gap between 90th and 10th percentile
