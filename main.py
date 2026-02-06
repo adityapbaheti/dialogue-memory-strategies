@@ -503,3 +503,16 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
     def analyze_by_turn_position(scores_list):
         if not scores_list:
             return {'early': {}, 'middle': {}, 'late': {}}
+        early_scores = [s for s in scores_list if s.get('turn_position') == 'early']
+        middle_scores = [s for s in scores_list if s.get('turn_position') == 'middle']
+        late_scores = [s for s in scores_list if s.get('turn_position') == 'late']
+        return {
+            'early': calculate_averages(early_scores) if early_scores else {'ssa': 0.0, 'bleu': 0.0, 'rouge': 0.0},
+            'middle': calculate_averages(middle_scores) if middle_scores else {'ssa': 0.0, 'bleu': 0.0, 'rouge': 0.0},
+            'late': calculate_averages(late_scores) if late_scores else {'ssa': 0.0, 'bleu': 0.0, 'rouge': 0.0}
+        }
+    
+    # Calculate performance degradation (comparing early vs late turns)
+    def calculate_degradation(scores_list):
+        if not scores_list:
+            return {'ssa': 0.0, 'bleu': 0.0, 'rouge': 0.0}
