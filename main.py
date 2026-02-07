@@ -516,3 +516,15 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
     def calculate_degradation(scores_list):
         if not scores_list:
             return {'ssa': 0.0, 'bleu': 0.0, 'rouge': 0.0}
+        early_scores = [s for s in scores_list if s.get('turn_position') == 'early']
+        late_scores = [s for s in scores_list if s.get('turn_position') == 'late']
+        if not early_scores or not late_scores:
+            return {'ssa': 0.0, 'bleu': 0.0, 'rouge': 0.0}
+        early_avg = calculate_averages(early_scores)
+        late_avg = calculate_averages(late_scores)
+        return {
+            'ssa': early_avg['ssa'] - late_avg['ssa'],
+            'bleu': early_avg['bleu'] - late_avg['bleu'],
+            'rouge': early_avg['rouge'] - late_avg['rouge']
+        }
+
