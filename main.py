@@ -528,3 +528,40 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
             'rouge': early_avg['rouge'] - late_avg['rouge']
         }
 
+    results = {
+        'experiment_name': exp_config.get('experiment_name', 'default_experiment'),
+        'timestamp': datetime.now().isoformat(),
+        'config': exp_config,
+        'model_name': (model_metadata or {}).get('model_name', exp_config.get('model_name')),
+        'model_label': (model_metadata or {}).get('label', exp_config.get('model_name')),
+        'is_instruction_tuned': (model_metadata or {}).get('is_instruction_tuned', False),
+        'results': {method: calculate_averages(scores) for method, scores in all_scores.items()},
+        'sample_count': total_turns_processed,
+        'conversations_processed': conversations_processed,
+        'timings': {method: sum(times) for method, times in turn_timings.items()},
+        # New research-based metrics
+        'turn_by_turn': {method: scores for method, scores in turn_by_turn_scores.items()},
+        'reliability_metrics': {
+            method: {
+                'ssa': calculate_reliability_metrics(scores, 'ssa'),
+                'bleu': calculate_reliability_metrics(scores, 'bleu'),
+                'rouge': calculate_reliability_metrics(scores, 'rouge')
+            }
+            for method, scores in all_scores.items()
+        },
+        'performance_by_turn_position': {
+            method: analyze_by_turn_position(scores)
+            for method, scores in all_scores.items()
+        },
+        'performance_degradation': {
+            method: calculate_degradation(scores)
+            for method, scores in all_scores.items()
+        }
+    }
+    
+    logger.info(f"Experiment {results['experiment_name']} completed.")
+    logger.info(f"  Processed {conversations_processed} conversations, {total_turns_processed} turns")
+    logger.info(f"  Total time: {sum(results['timings'].values()):.2f}s")
+    
+    return results
+
