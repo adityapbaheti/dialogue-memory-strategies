@@ -565,3 +565,15 @@ def run_experiment(exp_config, models, dataset, device='cpu', model_metadata=Non
     
     return results
 
+def main():
+    """Main function to run all experiments."""
+    # Download NLTK data if needed
+    try:
+        nltk.data.find('tokenizers/punkt')
+    except LookupError:
+        nltk.download('punkt', quiet=True)
+    try:
+        nltk.data.find('corpora/stopwords')
+    except LookupError:
+        nltk.download('stopwords', quiet=True)
+    
