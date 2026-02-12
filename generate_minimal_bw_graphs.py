@@ -31,3 +31,37 @@ def fig_window_size(results):
         linewidth=1.8,
         markersize=5,
     )
+    plt.xlabel("Window Size (turns)")
+    plt.ylabel("SSA Score")
+    plt.title("Window Size vs Semantic Similarity")
+    plt.grid(True, linestyle="--", linewidth=0.5, alpha=0.5)
+    plt.tight_layout()
+    plt.savefig("FIG_window_size_bw.png", dpi=300, bbox_inches="tight")
+    plt.close()
+
+
+def fig_strategy(results):
+    data = results["strategy_comparison"]["results"]
+    strategies = list(data.keys())
+    labels = [s.replace("_", " ").title() for s in strategies]
+    means = [data[s]["ssa"] for s in strategies]
+    stds = [data[s]["std_ssa"] for s in strategies]
+
+    order = np.argsort(means)[::-1]
+    labels = [labels[i] for i in order]
+    means = [means[i] for i in order]
+    stds = [stds[i] for i in order]
+
+    y = np.arange(len(labels))
+    plt.figure(figsize=(8.0, 4.8))
+    plt.barh(y, means, xerr=stds, color="#d9d9d9", edgecolor="black", linewidth=1.0, capsize=4)
+    plt.yticks(y, labels)
+    plt.gca().invert_yaxis()
+    plt.xlabel("SSA Score")
+    plt.title("Strategy Ranking by Semantic Similarity")
+    plt.grid(True, axis="x", linestyle="--", linewidth=0.5, alpha=0.5)
+    plt.tight_layout()
+    plt.savefig("FIG_strategy_bw.png", dpi=300, bbox_inches="tight")
+    plt.close()
+
+
