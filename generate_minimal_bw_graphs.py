@@ -65,3 +65,41 @@ def fig_strategy(results):
     plt.close()
 
 
+def fig_degradation(results):
+    data = results["degradation_analysis"]["results"]
+    strategies = list(data.keys())
+    labels = [s.replace("_", " ").title() for s in strategies]
+    early_mean = [data[s]["early"]["mean"] for s in strategies]
+    early_samples = [data[s]["early"]["samples"] for s in strategies]
+
+    x = np.arange(len(labels))
+
+    fig, ax1 = plt.subplots(figsize=(8.6, 4.8))
+    ax1.bar(x, early_mean, color="#bfbfbf", edgecolor="black", linewidth=1.0, width=0.65)
+    ax1.set_ylabel("Early-turn SSA")
+    ax1.set_title("Early-Turn Retention Performance (Turns 3-10)")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels, rotation=20, ha="right")
+    ax1.grid(True, axis="y", linestyle="--", linewidth=0.5, alpha=0.5)
+
+    ax2 = ax1.twinx()
+    ax2.plot(x, early_samples, color="black", marker="o", linewidth=1.4, markersize=4)
+    ax2.set_ylabel("Sample Count")
+
+    plt.tight_layout()
+    plt.savefig("FIG_degradation_bw.png", dpi=300, bbox_inches="tight")
+    plt.close()
+
+
+def fig_evaluation_breakdown(results):
+    totals = [
+        results["window_size_test"]["total_evaluations"],
+        results["strategy_comparison"]["total_evaluations"],
+        results["degradation_analysis"]["total_evaluations"],
+    ]
+    labels = ["Window Size", "Strategy", "Degradation"]
+    x = np.arange(len(labels))
+
+    plt.figure(figsize=(6.8, 4.2))
+    plt.bar(x, totals, color="#cfcfcf", edgecolor="black", linewidth=1.0, width=0.65)
+    plt.xticks(x, labels)
