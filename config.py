@@ -2,6 +2,28 @@
 Configuration file for the conversational AI experiment.
 """
 
+# Fast configuration for local/dev runs.
+FAST_CONFIG = {
+    'model_name': 'Qwen/Qwen2.5-0.5B-Instruct',
+    'summarizer_model': 'sshleifer/distilbart-cnn-6-6',
+    'embedding_model': 'all-MiniLM-L6-v2',
+    'dataset_name': 'blended_skill_talk',
+    'dataset_split': 'train[:8]',
+    'max_conversations': 8,
+    'max_turns_per_conversation': 12,
+    'context_window_size': 5,
+    'window_size': 4,
+    'max_history_tokens': 512,
+    'top_keywords': 20,
+    'summarization_max_length': 60,
+    'summarization_min_length': 15,
+    'response_max_new_tokens': 12,
+    'evaluation_metrics': ['ssa', 'bleu', 'rouge'],
+    'experiment_name': 'fast_modern_eval',
+    'results_file': 'fast_modern_eval_results.json',
+    'verbose': True
+}
+
 # Default configuration
 DEFAULT_CONFIG = {
     'model_name': 'TinyLlama/TinyLlama-1.1B-Chat-v1.0',
