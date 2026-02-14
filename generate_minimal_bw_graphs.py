@@ -103,3 +103,23 @@ def fig_evaluation_breakdown(results):
     plt.figure(figsize=(6.8, 4.2))
     plt.bar(x, totals, color="#cfcfcf", edgecolor="black", linewidth=1.0, width=0.65)
     plt.xticks(x, labels)
+    plt.ylabel("Number of Evaluations")
+    plt.title("Evaluation Coverage by Experimental Track")
+    plt.grid(True, axis="y", linestyle="--", linewidth=0.5, alpha=0.5)
+    plt.tight_layout()
+    plt.savefig("FIG_eval_breakdown_bw.png", dpi=300, bbox_inches="tight")
+    plt.close()
+
+
+def main():
+    results = load_results()
+    fig_window_size(results)
+    fig_strategy(results)
+    fig_degradation(results)
+    fig_evaluation_breakdown(results)
+    print("Generated: FIG_window_size_bw.png, FIG_strategy_bw.png, FIG_degradation_bw.png, FIG_eval_breakdown_bw.png")
+
+
+if __name__ == "__main__":
+    main()
+
