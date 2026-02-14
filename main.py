@@ -577,3 +577,16 @@ def main():
     except LookupError:
         nltk.download('stopwords', quiet=True)
     
+    # Load optional reproducibility manifest and seed protocol.
+    manifest = load_repro_manifest()
+    run_seed = 42
+    if manifest and isinstance(manifest.get("seed"), int):
+        run_seed = manifest["seed"]
+    set_global_seed(run_seed)
+    logger.info(f"Run seed fixed to: {run_seed}")
+
+    # Load shared evaluation tools
+    logger.info("Loading shared tools...")
+    device = select_device()
+    logger.info(f"Using device: {device}")
+
