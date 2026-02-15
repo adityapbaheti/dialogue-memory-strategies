@@ -590,3 +590,15 @@ def main():
     device = select_device()
     logger.info(f"Using device: {device}")
 
+    try:
+        summarizer = pipeline("summarization", model=config.DEFAULT_CONFIG['summarizer_model'], device=0 if device == 'cuda' else -1)
+        ssa_model = SentenceTransformer(config.DEFAULT_CONFIG['embedding_model'])
+
+        try:
+            nlp = spacy.load("en_core_web_sm")
+        except OSError:
+            logger.error("spaCy English model not found. Please run: python -m spacy download en_core_web_sm")
+            return []
+        logger.info("Shared tools loaded successfully.")
+    except Exception as e:
+        logger.error(f"Error loading shared tools: {e}")
