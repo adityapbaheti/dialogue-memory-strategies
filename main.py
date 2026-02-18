@@ -602,3 +602,16 @@ def main():
         logger.info("Shared tools loaded successfully.")
     except Exception as e:
         logger.error(f"Error loading shared tools: {e}")
+        return []
+    
+    # Run experiments
+    all_results = []
+    configurations = resolve_configurations(manifest)
+
+    model_suite = getattr(config, 'MODERN_MODEL_SUITE', [])
+    if not model_suite:
+        model_suite = [{
+            'label': 'single_model_fallback',
+            'model_name': config.DEFAULT_CONFIG['model_name'],
+            'is_instruction_tuned': False
+        }]
