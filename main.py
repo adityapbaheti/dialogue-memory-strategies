@@ -615,3 +615,15 @@ def main():
             'model_name': config.DEFAULT_CONFIG['model_name'],
             'is_instruction_tuned': False
         }]
+    max_models_per_run = getattr(config, 'RUN_SETTINGS', {}).get('max_models_per_run')
+    if manifest and isinstance(manifest.get("max_models_per_run"), int):
+        max_models_per_run = manifest["max_models_per_run"]
+    if isinstance(max_models_per_run, int) and max_models_per_run > 0:
+        model_suite = model_suite[:max_models_per_run]
+
+    for model_spec in model_suite:
+        model_name = model_spec['model_name']
+        logger.info(f"\n{'#' * 60}")
+        logger.info(f"Loading conversation model: {model_spec.get('label', model_name)}")
+        logger.info(f"{'#' * 60}\n")
+
