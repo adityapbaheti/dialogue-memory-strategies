@@ -627,3 +627,18 @@ def main():
         logger.info(f"Loading conversation model: {model_spec.get('label', model_name)}")
         logger.info(f"{'#' * 60}\n")
 
+        try:
+            conv_tokenizer = AutoTokenizer.from_pretrained(model_name)
+            if conv_tokenizer.pad_token is None:
+                conv_tokenizer.pad_token = conv_tokenizer.eos_token or conv_tokenizer.unk_token
+
+            conv_model = AutoModelForCausalLM.from_pretrained(model_name)
+            conv_model.eval()
+            if device in ('cuda', 'mps'):
+                conv_model = conv_model.to(device)
+            # Avoid repetitive warnings for legacy sampling fields when using greedy decode.
+            conv_model.generation_config.temperature = None
+            conv_model.generation_config.top_p = None
+            conv_model.generation_config.top_k = None
+        except Exception as e:
+            logger.error(f"Failed to load model {model_name}: {e}")
