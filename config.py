@@ -2,6 +2,21 @@
 Configuration file for the conversational AI experiment.
 """
 
+# Model suite for external-validity experiments.
+# These are modern, instruction-tuned checkpoints with manageable size.
+MODERN_MODEL_SUITE = [
+    {
+        'label': 'Qwen2.5-0.5B-Instruct',
+        'model_name': 'Qwen/Qwen2.5-0.5B-Instruct',
+        'is_instruction_tuned': True
+    },
+    {
+        'label': 'TinyLlama-1.1B-Chat',
+        'model_name': 'TinyLlama/TinyLlama-1.1B-Chat-v1.0',
+        'is_instruction_tuned': True
+    }
+]
+
 # Fast configuration for local/dev runs.
 FAST_CONFIG = {
     'model_name': 'Qwen/Qwen2.5-0.5B-Instruct',
