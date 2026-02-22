@@ -642,3 +642,16 @@ def main():
             conv_model.generation_config.top_k = None
         except Exception as e:
             logger.error(f"Failed to load model {model_name}: {e}")
+            continue
+
+        models = (conv_tokenizer, conv_model, summarizer, ssa_model, nlp)
+
+        for conf in configurations:
+            conf = conf.copy()
+            conf['seed'] = run_seed
+            if manifest:
+                conf['protocol_id'] = manifest.get("protocol_id", "phase1")
+            logger.info(f"\n{'='*60}")
+            logger.info(f"Running experiment: {conf['experiment_name']} | model: {model_name}")
+            logger.info(f"{'='*60}\n")
+
