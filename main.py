@@ -655,3 +655,18 @@ def main():
             logger.info(f"Running experiment: {conf['experiment_name']} | model: {model_name}")
             logger.info(f"{'='*60}\n")
 
+            try:
+                dataset = load_dataset(conf['dataset_name'], split=conf['dataset_split'])
+                results = run_experiment(conf, models, dataset, device, model_metadata=model_spec)
+                all_results.append(results)
+            except Exception as e:
+                logger.error(f"Error running experiment {conf['experiment_name']} on {model_name}: {e}")
+                continue
+
+    # Save results
+    with open('all_results.json', 'w') as f:
+        json.dump(all_results, f, indent=2)
+    logger.info("\nAll experiments finished. Results saved to all_results.json")
+    
+    return all_results
+
