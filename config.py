@@ -17,6 +17,11 @@ MODERN_MODEL_SUITE = [
     }
 ]
 
+# Runtime controls for local iteration speed.
+RUN_SETTINGS = {
+    'max_models_per_run': 1
+}
+
 # Fast configuration for local/dev runs.
 FAST_CONFIG = {
     'model_name': 'Qwen/Qwen2.5-0.5B-Instruct',
