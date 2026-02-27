@@ -670,3 +670,5 @@ def main():
     
     return all_results
 
+if __name__ == "__main__":
+    main()
