@@ -50,6 +50,19 @@ def set_global_seed(seed):
         torch.backends.cudnn.deterministic = True
         torch.backends.cudnn.benchmark = False
 
+def load_repro_manifest(path="experiments/repro_manifest.json"):
+    """Load optional reproducibility manifest for fixed protocol runs."""
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, "r") as f:
+            manifest = json.load(f)
+        logger.info(f"Loaded reproducibility manifest: {path}")
+        return manifest
+    except Exception as e:
+        logger.warning(f"Failed to load manifest {path}: {e}")
+        return None
+
 def build_model_input_text(tokenizer, context):
     """Build input text for both chat and non-chat causal models."""
     if hasattr(tokenizer, "apply_chat_template") and tokenizer.chat_template:
