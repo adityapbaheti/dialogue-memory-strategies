@@ -63,6 +63,18 @@ def load_repro_manifest(path="experiments/repro_manifest.json"):
         logger.warning(f"Failed to load manifest {path}: {e}")
         return None
 
+def resolve_configurations(manifest):
+    """Resolve which experiment configurations to run."""
+    if os.path.exists('test_config_override.json'):
+        with open('test_config_override.json', 'r') as f:
+            override_config = json.load(f)
+        custom_config = config.LIGHT_CONFIG.copy()
+        custom_config.update(override_config)
+        custom_config['experiment_name'] = 'custom_test'
+        return [custom_config]
+
+    if manifest and manifest.get("default_configuration"):
+        conf_name = manifest["default_configuration"]
 def build_model_input_text(tokenizer, context):
     """Build input text for both chat and non-chat causal models."""
     if hasattr(tokenizer, "apply_chat_template") and tokenizer.chat_template:
