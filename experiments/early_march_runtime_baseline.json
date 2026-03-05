@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-03-05T20:47:46.882304Z",
+  "source_results_file": "all_results.json",
+  "run_used": {
+    "experiment_name": "custom_test",
+    "model_label": "Qwen2.5-0.5B-Instruct",
+    "sample_count": 348,
+    "conversations_processed": 60,
+    "total_seconds": 473.75
+  },
+  "throughput": {
+    "seconds_per_turn": 1.361,
+    "turns_per_hour": 2644.42
+  },
+  "projections_seconds": {
+    "100_turns_seconds": 136.14,
+    "500_turns_seconds": 680.68,
+    "1000_turns_seconds": 1361.36,
+    "2_models_3_seeds_1000_turns_seconds": 8168.14
+  },
+  "go_no_go": {
+    "go_if": "sec_per_turn <= 3.5 and turns_per_hour >= 1000",
+    "current_status": "GO",
+    "fallback_if_no_go": "reduce max_new_tokens or run fewer strategies during sweeps"
+  }
+}
