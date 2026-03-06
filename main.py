@@ -75,6 +75,13 @@ def resolve_configurations(manifest):
 
     if manifest and manifest.get("default_configuration"):
         conf_name = manifest["default_configuration"]
+        manifest_conf = getattr(config, conf_name, None)
+        if isinstance(manifest_conf, dict):
+            return [manifest_conf.copy()]
+        logger.warning(f"Manifest references unknown configuration: {conf_name}. Falling back to FAST_CONFIG.")
+
+    return [config.FAST_CONFIG.copy()]
+
 def build_model_input_text(tokenizer, context):
     """Build input text for both chat and non-chat causal models."""
     if hasattr(tokenizer, "apply_chat_template") and tokenizer.chat_template:
