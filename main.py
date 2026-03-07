@@ -116,6 +116,18 @@ def build_conversation_turns(dialogue_sample):
     
     return turns
 
+def build_adaptive_router_context(history_for_context, contexts_by_method, turn_idx, exp_config):
+    """
+    Choose (or blend) memory contexts based on conversation state.
+    The router is deterministic and uses lightweight signals:
+    - dialogue depth
+    - lexical diversity
+    - named entity density
+    """
+    if not history_for_context:
+        return contexts_by_method.get('sliding_window', ''), {'selected_methods': ['sliding_window']}
+
+    history_text = " ".join(history_for_context)
 def generate_response(
     model,
     tokenizer,
