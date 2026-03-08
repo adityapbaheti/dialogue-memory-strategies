@@ -128,6 +128,21 @@ def build_adaptive_router_context(history_for_context, contexts_by_method, turn_
         return contexts_by_method.get('sliding_window', ''), {'selected_methods': ['sliding_window']}
 
     history_text = " ".join(history_for_context)
+    history_len = len(history_for_context)
+    tokens = [t.strip(".,!?;:\"'()[]{}").lower() for t in history_text.split()]
+    tokens = [t for t in tokens if t]
+    unique_ratio = (len(set(tokens)) / len(tokens)) if tokens else 0.0
+    capitalized_token_count = sum(1 for tok in history_text.split() if tok[:1].isupper())
+    entity_density = (capitalized_token_count / max(1, len(history_text.split())))
+
+    method_scores = {
+        'sliding_window': 0.0,
+        'summarization': 0.0,
+        'full_history': 0.0,
+        'entity_extraction': 0.0,
+        'keyword_extraction': 0.0
+    }
+
 def generate_response(
     model,
     tokenizer,
