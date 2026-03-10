@@ -1,0 +1,3268 @@
+[
+  {
+    "experiment_name": "custom_test",
+    "timestamp": "2026-03-10T12:47:54.444639",
+    "config": {
+      "model_name": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "summarizer_model": "sshleifer/distilbart-cnn-6-6",
+      "embedding_model": "all-MiniLM-L6-v2",
+      "dataset_name": "blended_skill_talk",
+      "dataset_split": "train[:35]",
+      "max_conversations": 12,
+      "max_turns_per_conversation": 12,
+      "context_window_size": 4,
+      "window_size": 2,
+      "max_history_tokens": 2048,
+      "top_keywords": 60,
+      "summarization_max_length": 80,
+      "summarization_min_length": 20,
+      "response_max_new_tokens": 24,
+      "evaluation_metrics": [
+        "ssa",
+        "bleu",
+        "rouge"
+      ],
+      "experiment_name": "custom_test",
+      "results_file": "comprehensive_test_results.txt",
+      "verbose": true,
+      "summary_update_every": 1,
+      "context_char_limit": 1200,
+      "model_input_max_length": 512,
+      "seed": 42,
+      "protocol_id": "late-feb-early-march-v1"
+    },
+    "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_label": "Qwen2.5-0.5B-Instruct",
+    "is_instruction_tuned": true,
+    "results": {
+      "sliding_window": {
+        "ssa": 0.17755241202109534,
+        "bleu": 0.016132320137501304,
+        "rouge": 0.08968789608547527
+      },
+      "summarization": {
+        "ssa": 0.17231904689654493,
+        "bleu": 0.016603619713872468,
+        "rouge": 0.09365380799296089
+      },
+      "full_history": {
+        "ssa": 0.1549127127138385,
+        "bleu": 0.016141331713340472,
+        "rouge": 0.08243979498762936
+      },
+      "entity_extraction": {
+        "ssa": 0.1785677716648881,
+        "bleu": 0.016559148125338482,
+        "rouge": 0.09041892509533538
+      },
+      "keyword_extraction": {
+        "ssa": 0.1970692451476403,
+        "bleu": 0.01825125413671699,
+        "rouge": 0.1037425050496246
+      },
+      "adaptive_router": {
+        "ssa": 0.2105825039409641,
+        "bleu": 0.020569768988980854,
+        "rouge": 0.11530183784642334
+      }
+    },
+    "sample_count": 69,
+    "conversations_processed": 12,
+    "timings": {
+      "sliding_window": 63.217469970385245,
+      "summarization": 100.3446414868037,
+      "full_history": 64.94387535254161,
+      "entity_extraction": 70.93393353621167,
+      "keyword_extraction": 63.362463275591544,
+      "adaptive_router": 63.21728376547497
+    },
+    "turn_by_turn": {
+      "sliding_window": [
+        {
+          "ssa": 0.32106533646583557,
+          "bleu": 0.025683319547529768,
+          "rouge": 0.1935483870967742,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.03811430558562279,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.1018873006105423,
+          "bleu": 0.024074859035470342,
+          "rouge": 0.13333333333333333,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.1467086374759674,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.07999999999999999,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.39150726795196533,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.19195368885993958,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.058823529411764705,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.22930008172988892,
+          "bleu": 0.0325306204478917,
+          "rouge": 0.11111111111111112,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2402881383895874,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.11428571428571428,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3285536468029022,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2748643755912781,
+          "bleu": 0.0,
+          "rouge": 0.0606060606060606,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.2012757658958435,
+          "bleu": 0.023901021968803136,
+          "rouge": 0.16,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.11463172733783722,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.07273519039154053,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.1212121212121212,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3100705146789551,
+          "bleu": 0.021563101271914395,
+          "rouge": 0.058823529411764705,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.5212191343307495,
+          "bleu": 0.0,
+          "rouge": 0.0689655172413793,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.37137824296951294,
+          "bleu": 0.020540268312306344,
+          "rouge": 0.15384615384615385,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.16550356149673462,
+          "bleu": 0.027257628764251682,
+          "rouge": 0.07692307692307691,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.26718074083328247,
+          "bleu": 0.023901021968803136,
+          "rouge": 0.17647058823529413,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.06202965974807739,
+          "bleu": 0.0,
+          "rouge": 0.12903225806451613,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.0027167880907654762,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.09052015841007233,
+          "bleu": 0.0,
+          "rouge": 0.1739130434782609,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.00892135500907898,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.08208789676427841,
+          "bleu": 0.01914603069010251,
+          "rouge": 0.052631578947368425,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.004972662776708603,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.06967644393444061,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.23529411764705882,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.009246990084648132,
+          "bleu": 0.02276859592073037,
+          "rouge": 0.08,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.04419095069169998,
+          "bleu": 0.024074859035470342,
+          "rouge": 0.15384615384615383,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3895722031593323,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.0625,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.024834511801600456,
+          "bleu": 0.027354882120611313,
+          "rouge": 0.1,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.3453761041164398,
+          "bleu": 0.03673526562988939,
+          "rouge": 0.2,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.25129157304763794,
+          "bleu": 0.023901021968803136,
+          "rouge": 0.1142857142857143,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3784669041633606,
+          "bleu": 0.02024173370761941,
+          "rouge": 0.13953488372093023,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.10121776908636093,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.11958621442317963,
+          "bleu": 0.025665813713132625,
+          "rouge": 0.06666666666666667,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": -0.03003060072660446,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.15762409567832947,
+          "bleu": 0.02276859592073037,
+          "rouge": 0.05555555555555556,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.18681535124778748,
+          "bleu": 0.0,
+          "rouge": 0.08333333333333333,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.0926879495382309,
+          "bleu": 0.013469061897824623,
+          "rouge": 0.10526315789473685,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2761465013027191,
+          "bleu": 0.04062582855427254,
+          "rouge": 0.09999999999999999,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.13634347915649414,
+          "bleu": 0.016268011973185222,
+          "rouge": 0.05,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.05940677225589752,
+          "bleu": 0.016376065572176503,
+          "rouge": 0.09090909090909093,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.20229069888591766,
+          "bleu": 0.01232245177803213,
+          "rouge": 0.09523809523809525,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.0427047424018383,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.1935483870967742,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.37530070543289185,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.35896843671798706,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.21899725496768951,
+          "bleu": 0.0,
+          "rouge": 0.0625,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2672573924064636,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.125,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.11677470803260803,
+          "bleu": 0.0,
+          "rouge": 0.14285714285714288,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.016341960057616234,
+          "bleu": 0.018160849415439308,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.07487877458333969,
+          "bleu": 0.005138412439641712,
+          "rouge": 0.05263157894736842,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.1317315250635147,
+          "bleu": 0.015996686545912898,
+          "rouge": 0.06896551724137931,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.3070261478424072,
+          "bleu": 0.02045123096851001,
+          "rouge": 0.11111111111111112,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.011609021574258804,
+          "bleu": 0.024074859035470342,
+          "rouge": 0.12903225806451615,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.22845415771007538,
+          "bleu": 0.03005799339448764,
+          "rouge": 0.11764705882352941,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2804146707057953,
+          "bleu": 0.030098043843528287,
+          "rouge": 0.15384615384615383,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.2191806435585022,
+          "bleu": 0.04019656738893367,
+          "rouge": 0.25,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.27462515234947205,
+          "bleu": 0.017042146160049086,
+          "rouge": 0.05714285714285715,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.13068342208862305,
+          "bleu": 0.01914603069010251,
+          "rouge": 0.06896551724137931,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2281062752008438,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.08695652173913045,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.45538902282714844,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.13537007570266724,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.1142857142857143,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.049194782972335815,
+          "bleu": 0.024455939372403628,
+          "rouge": 0.0,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.11056936532258987,
+          "bleu": 0.0,
+          "rouge": 0.11764705882352941,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.10680962353944778,
+          "bleu": 0.018160849415439308,
+          "rouge": 0.1111111111111111,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2411320060491562,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.16413307189941406,
+          "bleu": 0.03737437943747671,
+          "rouge": 0.1904761904761905,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.06810121983289719,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.22826138138771057,
+          "bleu": 0.028265205879007452,
+          "rouge": 0.2424242424242424,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.4424653649330139,
+          "bleu": 0.019833846708190692,
+          "rouge": 0.13636363636363635,
+          "turn_number": 8,
+          "turn_position": "middle"
+        }
+      ],
+      "summarization": [
+        {
+          "ssa": 0.32106533646583557,
+          "bleu": 0.025683319547529768,
+          "rouge": 0.1935483870967742,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.03811430558562279,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.1018873006105423,
+          "bleu": 0.024074859035470342,
+          "rouge": 0.13333333333333333,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.1467086374759674,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.07999999999999999,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.05089304596185684,
+          "bleu": 0.017272237992167868,
+          "rouge": 0.12903225806451613,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.15251591801643372,
+          "bleu": 0.023901021968803136,
+          "rouge": 0.16666666666666666,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.22930008172988892,
+          "bleu": 0.0325306204478917,
+          "rouge": 0.11111111111111112,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2402881383895874,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.11428571428571428,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3285536468029022,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2748643755912781,
+          "bleu": 0.0,
+          "rouge": 0.0606060606060606,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.13330078125,
+          "bleu": 0.04456882760699063,
+          "rouge": 0.14285714285714288,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.23617510497570038,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.07692307692307691,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.07273519039154053,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.1212121212121212,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3100705146789551,
+          "bleu": 0.021563101271914395,
+          "rouge": 0.058823529411764705,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.5212191343307495,
+          "bleu": 0.0,
+          "rouge": 0.0689655172413793,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.37137824296951294,
+          "bleu": 0.020540268312306344,
+          "rouge": 0.15384615384615385,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.09376749396324158,
+          "bleu": 0.01914603069010251,
+          "rouge": 0.0,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.10927697271108627,
+          "bleu": 0.01914603069010251,
+          "rouge": 0.06451612903225808,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.06202965974807739,
+          "bleu": 0.0,
+          "rouge": 0.12903225806451613,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.0027167880907654762,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.09052015841007233,
+          "bleu": 0.0,
+          "rouge": 0.1739130434782609,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.00892135500907898,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.19863386452198029,
+          "bleu": 0.025586897876995106,
+          "rouge": 0.1212121212121212,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": -0.0043309349566698074,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.06967644393444061,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.23529411764705882,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.009246990084648132,
+          "bleu": 0.02276859592073037,
+          "rouge": 0.08,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.04419095069169998,
+          "bleu": 0.024074859035470342,
+          "rouge": 0.15384615384615383,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3895722031593323,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.0625,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.19131693243980408,
+          "bleu": 0.0,
+          "rouge": 0.0625,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.12154851853847504,
+          "bleu": 0.018160849415439308,
+          "rouge": 0.08,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.25129157304763794,
+          "bleu": 0.023901021968803136,
+          "rouge": 0.1142857142857143,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3784669041633606,
+          "bleu": 0.02024173370761941,
+          "rouge": 0.13953488372093023,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.10121776908636093,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.11958621442317963,
+          "bleu": 0.025665813713132625,
+          "rouge": 0.06666666666666667,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.19005386531352997,
+          "bleu": 0.020128303461390596,
+          "rouge": 0.06451612903225808,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.06514432281255722,
+          "bleu": 0.02276859592073037,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.18681535124778748,
+          "bleu": 0.0,
+          "rouge": 0.08333333333333333,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.0926879495382309,
+          "bleu": 0.013469061897824623,
+          "rouge": 0.10526315789473685,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2761465013027191,
+          "bleu": 0.04062582855427254,
+          "rouge": 0.09999999999999999,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.13634347915649414,
+          "bleu": 0.016268011973185222,
+          "rouge": 0.05,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.416442334651947,
+          "bleu": 0.018952490781358414,
+          "rouge": 0.23255813953488372,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.09108109027147293,
+          "bleu": 0.011974127557980531,
+          "rouge": 0.14285714285714288,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.0427047424018383,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.1935483870967742,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.37530070543289185,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.35896843671798706,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.21899725496768951,
+          "bleu": 0.0,
+          "rouge": 0.0625,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2672573924064636,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.125,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.11677470803260803,
+          "bleu": 0.0,
+          "rouge": 0.14285714285714288,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.016341960057616234,
+          "bleu": 0.018160849415439308,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 4.257727414369583e-05,
+          "bleu": 0.010036994301921277,
+          "rouge": 0.044444444444444446,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.07911531627178192,
+          "bleu": 0.021669482721594253,
+          "rouge": 0.16666666666666669,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.3070261478424072,
+          "bleu": 0.02045123096851001,
+          "rouge": 0.11111111111111112,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.011609021574258804,
+          "bleu": 0.024074859035470342,
+          "rouge": 0.12903225806451615,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.22845415771007538,
+          "bleu": 0.03005799339448764,
+          "rouge": 0.11764705882352941,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2804146707057953,
+          "bleu": 0.030098043843528287,
+          "rouge": 0.15384615384615383,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.12685468792915344,
+          "bleu": 0.022854640586554065,
+          "rouge": 0.27777777777777773,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.42802393436431885,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.13068342208862305,
+          "bleu": 0.01914603069010251,
+          "rouge": 0.06896551724137931,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2281062752008438,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.08695652173913045,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.45538902282714844,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.13537007570266724,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.1142857142857143,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.23067769408226013,
+          "bleu": 0.026643211213888948,
+          "rouge": 0.16666666666666666,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.334277480840683,
+          "bleu": 0.024074859035470342,
+          "rouge": 0.08,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.10680962353944778,
+          "bleu": 0.018160849415439308,
+          "rouge": 0.1111111111111111,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2411320060491562,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.16413307189941406,
+          "bleu": 0.03737437943747671,
+          "rouge": 0.1904761904761905,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.06810121983289719,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.09338784217834473,
+          "bleu": 0.025665813713132625,
+          "rouge": 0.19354838709677422,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.010220847092568874,
+          "bleu": 0.01942857471403341,
+          "rouge": 0.05263157894736842,
+          "turn_number": 8,
+          "turn_position": "middle"
+        }
+      ],
+      "full_history": [
+        {
+          "ssa": 0.32106533646583557,
+          "bleu": 0.025683319547529768,
+          "rouge": 0.1935483870967742,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.03811430558562279,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.022450052201747894,
+          "bleu": 0.01914603069010251,
+          "rouge": 0.06451612903225808,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.0574084036052227,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.1452328860759735,
+          "bleu": 0.0,
+          "rouge": 0.07692307692307693,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.1964206099510193,
+          "bleu": 0.026643211213888948,
+          "rouge": 0.11764705882352941,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.22930008172988892,
+          "bleu": 0.0325306204478917,
+          "rouge": 0.11111111111111112,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2402881383895874,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.11428571428571428,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.30220720171928406,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.0843997672200203,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.0606060606060606,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.038023244589567184,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.08695652173913043,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.1698911488056183,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.08,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.07273519039154053,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.1212121212121212,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3100705146789551,
+          "bleu": 0.021563101271914395,
+          "rouge": 0.058823529411764705,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.34534892439842224,
+          "bleu": 0.0,
+          "rouge": 0.1764705882352941,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.28563883900642395,
+          "bleu": 0.018160849415439308,
+          "rouge": 0.05555555555555555,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.10320717096328735,
+          "bleu": 0.024074859035470342,
+          "rouge": 0.11764705882352941,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.2509487271308899,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.06202965974807739,
+          "bleu": 0.0,
+          "rouge": 0.12903225806451613,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.0027167880907654762,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.13934433460235596,
+          "bleu": 0.020540268312306344,
+          "rouge": 0.13793103448275862,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.00119696743786335,
+          "bleu": 0.017272237992167868,
+          "rouge": 0.07692307692307693,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.21705082058906555,
+          "bleu": 0.021597011339333432,
+          "rouge": 0.09999999999999999,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.0034826360642910004,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.06967644393444061,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.23529411764705882,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.009246990084648132,
+          "bleu": 0.02276859592073037,
+          "rouge": 0.08,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.028347648680210114,
+          "bleu": 0.030890553181566974,
+          "rouge": 0.09999999999999999,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.05692388117313385,
+          "bleu": 0.021597011339333432,
+          "rouge": 0.1081081081081081,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.1748039275407791,
+          "bleu": 0.022869567780619007,
+          "rouge": 0.06666666666666667,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.20622797310352325,
+          "bleu": 0.0,
+          "rouge": 0.06896551724137931,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.25129157304763794,
+          "bleu": 0.023901021968803136,
+          "rouge": 0.1142857142857143,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3784669041633606,
+          "bleu": 0.02024173370761941,
+          "rouge": 0.13953488372093023,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.04025828838348389,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.15490660071372986,
+          "bleu": 0.021515930702228066,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.09174516797065735,
+          "bleu": 0.02417808985590294,
+          "rouge": 0.11428571428571428,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.25139614939689636,
+          "bleu": 0.02033126908751098,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.18681535124778748,
+          "bleu": 0.0,
+          "rouge": 0.08333333333333333,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.0926879495382309,
+          "bleu": 0.013469061897824623,
+          "rouge": 0.10526315789473685,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.12024462968111038,
+          "bleu": 0.01914603069010251,
+          "rouge": 0.060606060606060615,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2204645574092865,
+          "bleu": 0.016068581927959763,
+          "rouge": 0.05405405405405405,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.03698846325278282,
+          "bleu": 0.013090321044246584,
+          "rouge": 0.04761904761904762,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.14749182760715485,
+          "bleu": 0.011552167775385556,
+          "rouge": 0.1,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.0427047424018383,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.1935483870967742,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.37530070543289185,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.38612696528434753,
+          "bleu": 0.017272237992167868,
+          "rouge": 0.10526315789473685,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.21899725496768951,
+          "bleu": 0.0,
+          "rouge": 0.0625,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2672573924064636,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.125,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.017967090010643005,
+          "bleu": 0.0,
+          "rouge": 0.10526315789473684,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.07322176545858383,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.03780725225806236,
+          "bleu": 0.014846004057982594,
+          "rouge": 0.16,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": -0.002270348370075226,
+          "bleu": 0.018212267754819222,
+          "rouge": 0.10256410256410256,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.3070261478424072,
+          "bleu": 0.02045123096851001,
+          "rouge": 0.11111111111111112,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.011609021574258804,
+          "bleu": 0.024074859035470342,
+          "rouge": 0.12903225806451615,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.19448475539684296,
+          "bleu": 0.021597011339333432,
+          "rouge": 0.13333333333333333,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.02725299820303917,
+          "bleu": 0.023901021968803136,
+          "rouge": 0.13793103448275862,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.49952250719070435,
+          "bleu": 0.022731543567022866,
+          "rouge": 0.05263157894736842,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.12703701853752136,
+          "bleu": 0.01719736680894582,
+          "rouge": 0.052631578947368425,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.13068342208862305,
+          "bleu": 0.01914603069010251,
+          "rouge": 0.06896551724137931,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2281062752008438,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.08695652173913045,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.35596194863319397,
+          "bleu": 0.030890553181566974,
+          "rouge": 0.10526315789473685,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.158891499042511,
+          "bleu": 0.025683319547529768,
+          "rouge": 0.17142857142857143,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.011534936726093292,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.3370842933654785,
+          "bleu": 0.021597011339333432,
+          "rouge": 0.07142857142857142,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.10680962353944778,
+          "bleu": 0.018160849415439308,
+          "rouge": 0.1111111111111111,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2411320060491562,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.1355893611907959,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.07692307692307691,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.023693732917308807,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.24765904247760773,
+          "bleu": 0.020540268312306344,
+          "rouge": 0.05714285714285715,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.05455133691430092,
+          "bleu": 0.01833893100862567,
+          "rouge": 0.1111111111111111,
+          "turn_number": 8,
+          "turn_position": "middle"
+        }
+      ],
+      "entity_extraction": [
+        {
+          "ssa": 0.2809399366378784,
+          "bleu": 0.04567211833282236,
+          "rouge": 0.1935483870967742,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.07406678795814514,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.11617736518383026,
+          "bleu": 0.031157290929555895,
+          "rouge": 0.08695652173913043,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.16825833916664124,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.32759416103363037,
+          "bleu": 0.01958224832501124,
+          "rouge": 0.06451612903225806,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.236521914601326,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.058823529411764705,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.26854127645492554,
+          "bleu": 0.02908317710573757,
+          "rouge": 0.08,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3248233199119568,
+          "bleu": 0.021563101271914395,
+          "rouge": 0.06060606060606061,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.41958653926849365,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.22981391847133636,
+          "bleu": 0.018160849415439308,
+          "rouge": 0.0606060606060606,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.08704258501529694,
+          "bleu": 0.0,
+          "rouge": 0.09523809523809523,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.26846516132354736,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.07273519039154053,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.1212121212121212,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3100705146789551,
+          "bleu": 0.021563101271914395,
+          "rouge": 0.058823529411764705,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.5212191343307495,
+          "bleu": 0.0,
+          "rouge": 0.0689655172413793,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.37137824296951294,
+          "bleu": 0.020540268312306344,
+          "rouge": 0.15384615384615385,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.16550356149673462,
+          "bleu": 0.027257628764251682,
+          "rouge": 0.07692307692307691,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.26718074083328247,
+          "bleu": 0.023901021968803136,
+          "rouge": 0.17647058823529413,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.06202965974807739,
+          "bleu": 0.0,
+          "rouge": 0.12903225806451613,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.0027167880907654762,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.09052015841007233,
+          "bleu": 0.0,
+          "rouge": 0.1739130434782609,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.00892135500907898,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.08208789676427841,
+          "bleu": 0.01914603069010251,
+          "rouge": 0.052631578947368425,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.004972662776708603,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.06967644393444061,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.23529411764705882,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.009246990084648132,
+          "bleu": 0.02276859592073037,
+          "rouge": 0.08,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.04419095069169998,
+          "bleu": 0.024074859035470342,
+          "rouge": 0.15384615384615383,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3895722031593323,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.0625,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.024834511801600456,
+          "bleu": 0.027354882120611313,
+          "rouge": 0.1,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.3453761041164398,
+          "bleu": 0.03673526562988939,
+          "rouge": 0.2,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.25129157304763794,
+          "bleu": 0.023901021968803136,
+          "rouge": 0.1142857142857143,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3784669041633606,
+          "bleu": 0.02024173370761941,
+          "rouge": 0.13953488372093023,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.10121776908636093,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.11958621442317963,
+          "bleu": 0.025665813713132625,
+          "rouge": 0.06666666666666667,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": -0.03003060072660446,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.15762409567832947,
+          "bleu": 0.02276859592073037,
+          "rouge": 0.05555555555555556,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.18681535124778748,
+          "bleu": 0.0,
+          "rouge": 0.08333333333333333,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.0926879495382309,
+          "bleu": 0.013469061897824623,
+          "rouge": 0.10526315789473685,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2761465013027191,
+          "bleu": 0.04062582855427254,
+          "rouge": 0.09999999999999999,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.13634347915649414,
+          "bleu": 0.016268011973185222,
+          "rouge": 0.05,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.05940677225589752,
+          "bleu": 0.016376065572176503,
+          "rouge": 0.09090909090909093,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.20229069888591766,
+          "bleu": 0.01232245177803213,
+          "rouge": 0.09523809523809525,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.0427047424018383,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.1935483870967742,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.37530070543289185,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.24234145879745483,
+          "bleu": 0.021563101271914395,
+          "rouge": 0.0625,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.21899725496768951,
+          "bleu": 0.0,
+          "rouge": 0.0625,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2672573924064636,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.125,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.11677470803260803,
+          "bleu": 0.0,
+          "rouge": 0.14285714285714288,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.07199747860431671,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.05555555555555555,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": -0.02767300233244896,
+          "bleu": 0.01260415066671573,
+          "rouge": 0.13636363636363635,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.28762850165367126,
+          "bleu": 0.017272237992167868,
+          "rouge": 0.12903225806451615,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.3070261478424072,
+          "bleu": 0.02045123096851001,
+          "rouge": 0.11111111111111112,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.011609021574258804,
+          "bleu": 0.024074859035470342,
+          "rouge": 0.12903225806451615,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.22845415771007538,
+          "bleu": 0.03005799339448764,
+          "rouge": 0.11764705882352941,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2804146707057953,
+          "bleu": 0.030098043843528287,
+          "rouge": 0.15384615384615383,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.2191806435585022,
+          "bleu": 0.04019656738893367,
+          "rouge": 0.25,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.27462515234947205,
+          "bleu": 0.017042146160049086,
+          "rouge": 0.05714285714285715,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.13068342208862305,
+          "bleu": 0.01914603069010251,
+          "rouge": 0.06896551724137931,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2281062752008438,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.08695652173913045,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.45538902282714844,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.13537007570266724,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.1142857142857143,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.049194782972335815,
+          "bleu": 0.024455939372403628,
+          "rouge": 0.0,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.11056936532258987,
+          "bleu": 0.0,
+          "rouge": 0.11764705882352941,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.10680962353944778,
+          "bleu": 0.018160849415439308,
+          "rouge": 0.1111111111111111,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2411320060491562,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.16413307189941406,
+          "bleu": 0.03737437943747671,
+          "rouge": 0.1904761904761905,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.06810121983289719,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.22826138138771057,
+          "bleu": 0.028265205879007452,
+          "rouge": 0.2424242424242424,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.4424653649330139,
+          "bleu": 0.019833846708190692,
+          "rouge": 0.13636363636363635,
+          "turn_number": 8,
+          "turn_position": "middle"
+        }
+      ],
+      "keyword_extraction": [
+        {
+          "ssa": 0.4270671606063843,
+          "bleu": 0.04780204393760627,
+          "rouge": 0.4516129032258065,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.03236587345600128,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.10210219025611877,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.030334874987602234,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.09737144410610199,
+          "bleu": 0.02627961710408444,
+          "rouge": 0.08695652173913043,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.19600945711135864,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.1212121212121212,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.4838431179523468,
+          "bleu": 0.0321858262703621,
+          "rouge": 0.16666666666666666,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2377300262451172,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.34492552280426025,
+          "bleu": 0.017272237992167868,
+          "rouge": 0.07142857142857144,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.24123400449752808,
+          "bleu": 0.018160849415439308,
+          "rouge": 0.10810810810810811,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.2338312268257141,
+          "bleu": 0.034585921141027355,
+          "rouge": 0.22222222222222224,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.2156275510787964,
+          "bleu": 0.02276859592073037,
+          "rouge": 0.07692307692307691,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.40530410408973694,
+          "bleu": 0.03476810860669919,
+          "rouge": 0.26666666666666666,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.311798632144928,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.1111111111111111,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.4968445301055908,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.12903225806451615,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.37137824296951294,
+          "bleu": 0.020540268312306344,
+          "rouge": 0.15384615384615385,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.10595640540122986,
+          "bleu": 0.029381581998927434,
+          "rouge": 0.16666666666666666,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.2709450423717499,
+          "bleu": 0.03401542618686438,
+          "rouge": 0.24999999999999994,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.1203388124704361,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3302222788333893,
+          "bleu": 0.022869567780619007,
+          "rouge": 0.08333333333333333,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.03869686275720596,
+          "bleu": 0.02627961710408444,
+          "rouge": 0.25,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.08759303390979767,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.1739130434782609,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.17548193037509918,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.05405405405405406,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": -0.028508849442005157,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.09867650270462036,
+          "bleu": 0.024074859035470342,
+          "rouge": 0.0625,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.031584396958351135,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.09036710858345032,
+          "bleu": 0.037954847898457066,
+          "rouge": 0.125,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.07844460010528564,
+          "bleu": 0.017272237992167868,
+          "rouge": 0.05405405405405405,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.19197124242782593,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.12903225806451615,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.23811940848827362,
+          "bleu": 0.026643211213888948,
+          "rouge": 0.15384615384615385,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.19095546007156372,
+          "bleu": 0.022869567780619007,
+          "rouge": 0.07142857142857144,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.01772020012140274,
+          "bleu": 0.019021215330135108,
+          "rouge": 0.1951219512195122,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.13605394959449768,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.08810703456401825,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.3263965845108032,
+          "bleu": 0.025683319547529768,
+          "rouge": 0.10810810810810811,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.13699835538864136,
+          "bleu": 0.026643211213888948,
+          "rouge": 0.11428571428571428,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.08707557618618011,
+          "bleu": 0.0,
+          "rouge": 0.08333333333333333,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3607538342475891,
+          "bleu": 0.01377057483560299,
+          "rouge": 0.15384615384615385,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.41290050745010376,
+          "bleu": 0.04062582855427254,
+          "rouge": 0.09999999999999999,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.13963285088539124,
+          "bleu": 0.016401208014088856,
+          "rouge": 0.1,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": -0.032044388353824615,
+          "bleu": 0.017227831347538063,
+          "rouge": 0.13953488372093026,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.06097547337412834,
+          "bleu": 0.0,
+          "rouge": 0.058823529411764705,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.19842737913131714,
+          "bleu": 0.0,
+          "rouge": 0.09523809523809525,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.5223335027694702,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3324059247970581,
+          "bleu": 0.023901021968803136,
+          "rouge": 0.16666666666666663,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2182081937789917,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.23430337011814117,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.012279498390853405,
+          "bleu": 0.02908317710573757,
+          "rouge": 0.21428571428571427,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.20390596985816956,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.07854717969894409,
+          "bleu": 0.01076502399648009,
+          "rouge": 0.08695652173913043,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.05713694170117378,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.651770830154419,
+          "bleu": 0.021240520413055793,
+          "rouge": 0.14814814814814817,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.02718173712491989,
+          "bleu": 0.0434373789135831,
+          "rouge": 0.17647058823529413,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.20574718713760376,
+          "bleu": 0.03673526562988939,
+          "rouge": 0.08333333333333333,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.10364285111427307,
+          "bleu": 0.033142882018868,
+          "rouge": 0.1111111111111111,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.08536355197429657,
+          "bleu": 0.021597011339333432,
+          "rouge": 0.20512820512820512,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.45700860023498535,
+          "bleu": 0.025828020030551086,
+          "rouge": 0.24390243902439024,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.18235690891742706,
+          "bleu": 0.030098043843528287,
+          "rouge": 0.23076923076923075,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2558954954147339,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3154991865158081,
+          "bleu": 0.022869567780619007,
+          "rouge": 0.09090909090909091,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.0439860001206398,
+          "bleu": 0.022869567780619007,
+          "rouge": 0.0625,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.20782440900802612,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.0,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.08520437777042389,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.2611639201641083,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3339664936065674,
+          "bleu": 0.02276859592073037,
+          "rouge": 0.1111111111111111,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.18061865866184235,
+          "bleu": 0.022731543567022866,
+          "rouge": 0.13793103448275865,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.047706976532936096,
+          "bleu": 0.021597011339333432,
+          "rouge": 0.08333333333333333,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.3166233003139496,
+          "bleu": 0.021597011339333432,
+          "rouge": 0.17142857142857143,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.2659338712692261,
+          "bleu": 0.017732200332501204,
+          "rouge": 0.14634146341463414,
+          "turn_number": 8,
+          "turn_position": "middle"
+        }
+      ],
+      "adaptive_router": [
+        {
+          "ssa": 0.4132882356643677,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.20689655172413793,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.024747326970100403,
+          "bleu": 0.017272237992167868,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.22373390197753906,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.06666666666666667,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.026528920978307724,
+          "bleu": 0.025197593442434794,
+          "rouge": 0.14285714285714288,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.4056892991065979,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.11291845142841339,
+          "bleu": 0.022325174503683515,
+          "rouge": 0.08,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.3184620141983032,
+          "bleu": 0.024074859035470342,
+          "rouge": 0.20689655172413793,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3017556667327881,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.058823529411764705,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3919405937194824,
+          "bleu": 0.0,
+          "rouge": 0.08,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.14552009105682373,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.06451612903225808,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.1493993103504181,
+          "bleu": 0.03673526562988939,
+          "rouge": 0.13333333333333333,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.12520839273929596,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.08254766464233398,
+          "bleu": 0.030098043843528287,
+          "rouge": 0.17647058823529413,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.25436797738075256,
+          "bleu": 0.028265205879007452,
+          "rouge": 0.2105263157894737,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.17049992084503174,
+          "bleu": 0.07681104116622756,
+          "rouge": 0.22857142857142854,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.23334254324436188,
+          "bleu": 0.023968692309050216,
+          "rouge": 0.10526315789473684,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.23864446580410004,
+          "bleu": 0.017928600661603712,
+          "rouge": 0.09523809523809523,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.1569218635559082,
+          "bleu": 0.022731543567022866,
+          "rouge": 0.1935483870967742,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.5136290788650513,
+          "bleu": 0.016466642419110007,
+          "rouge": 0.25806451612903225,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.16302457451820374,
+          "bleu": 0.016466642419110007,
+          "rouge": 0.06896551724137931,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.17363227903842926,
+          "bleu": 0.023901021968803136,
+          "rouge": 0.15384615384615383,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": -0.02667129971086979,
+          "bleu": 0.0,
+          "rouge": 0.07692307692307693,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.24413128197193146,
+          "bleu": 0.020244462660665506,
+          "rouge": 0.05714285714285714,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.15139615535736084,
+          "bleu": 0.020540268312306344,
+          "rouge": 0.06896551724137931,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.13181796669960022,
+          "bleu": 0.028265205879007452,
+          "rouge": 0.25,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.1519085168838501,
+          "bleu": 0.022869567780619007,
+          "rouge": 0.08333333333333333,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.341442346572876,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.07142857142857142,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.5038120746612549,
+          "bleu": 0.018160849415439308,
+          "rouge": 0.10256410256410256,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.1451948583126068,
+          "bleu": 0.020540268312306344,
+          "rouge": 0.06451612903225808,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.1724681854248047,
+          "bleu": 0.056930253302784645,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.2048373520374298,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.125,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.37535560131073,
+          "bleu": 0.016017504241305096,
+          "rouge": 0.14634146341463414,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2289392650127411,
+          "bleu": 0.025197593442434794,
+          "rouge": 0.16666666666666666,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.19761386513710022,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.0625,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.31705278158187866,
+          "bleu": 0.018709718017288025,
+          "rouge": 0.10526315789473685,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.08169453591108322,
+          "bleu": 0.019470723011608924,
+          "rouge": 0.08,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.1245698481798172,
+          "bleu": 0.0,
+          "rouge": 0.08333333333333333,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.1631649136543274,
+          "bleu": 0.013469061897824623,
+          "rouge": 0.10256410256410256,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.29079490900039673,
+          "bleu": 0.021476912089159056,
+          "rouge": 0.07142857142857142,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.1454884260892868,
+          "bleu": 0.015416838024282304,
+          "rouge": 0.1081081081081081,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.11919008195400238,
+          "bleu": 0.01431306716763,
+          "rouge": 0.09090909090909093,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.22860237956047058,
+          "bleu": 0.010615710980041333,
+          "rouge": 0.11764705882352941,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.037475328892469406,
+          "bleu": 0.023901021968803136,
+          "rouge": 0.060606060606060615,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.25015541911125183,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3366166651248932,
+          "bleu": 0.017272237992167868,
+          "rouge": 0.15384615384615383,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.5903387069702148,
+          "bleu": 0.026643211213888948,
+          "rouge": 0.2,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.23922505974769592,
+          "bleu": 0.0,
+          "rouge": 0.06666666666666667,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.05502772703766823,
+          "bleu": 0.01914603069010251,
+          "rouge": 0.12121212121212123,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.13015148043632507,
+          "bleu": 0.02031628835361819,
+          "rouge": 0.10810810810810811,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": -0.048575155436992645,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.11981791257858276,
+          "bleu": 0.023901021968803136,
+          "rouge": 0.15384615384615385,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.5447744131088257,
+          "bleu": 0.04334264033674369,
+          "rouge": 0.28571428571428564,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.10130490362644196,
+          "bleu": 0.023901021968803136,
+          "rouge": 0.23529411764705882,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.13083148002624512,
+          "bleu": 0.02719665272174911,
+          "rouge": 0.21428571428571427,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.14123831689357758,
+          "bleu": 0.024074859035470342,
+          "rouge": 0.13793103448275862,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.6126297116279602,
+          "bleu": 0.06429451441231725,
+          "rouge": 0.2631578947368421,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.21049471199512482,
+          "bleu": 0.020540268312306344,
+          "rouge": 0.10000000000000002,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.2756347954273224,
+          "bleu": 0.023901021968803136,
+          "rouge": 0.26666666666666666,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.2389179766178131,
+          "bleu": 0.0,
+          "rouge": 0.07692307692307691,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3387218117713928,
+          "bleu": 0.0,
+          "rouge": 0.07142857142857142,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.08609957993030548,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.17647058823529413,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.06363838911056519,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.2638756036758423,
+          "bleu": 0.0,
+          "rouge": 0.0,
+          "turn_number": 8,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.08355163037776947,
+          "bleu": 0.050618674348344134,
+          "rouge": 0.2580645161290323,
+          "turn_number": 3,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.3070410490036011,
+          "bleu": 0.022840528494190805,
+          "rouge": 0.10256410256410256,
+          "turn_number": 4,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.1980733871459961,
+          "bleu": 0.025540496664715903,
+          "rouge": 0.14285714285714285,
+          "turn_number": 5,
+          "turn_position": "early"
+        },
+        {
+          "ssa": 0.03524462506175041,
+          "bleu": 0.0,
+          "rouge": 0.08695652173913045,
+          "turn_number": 6,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.2845170497894287,
+          "bleu": 0.021582290745942857,
+          "rouge": 0.0,
+          "turn_number": 7,
+          "turn_position": "middle"
+        },
+        {
+          "ssa": 0.03425822779536247,
+          "bleu": 0.019623905504483116,
+          "rouge": 0.1081081081081081,
+          "turn_number": 8,
+          "turn_position": "middle"
+        }
+      ]
+    },
+    "reliability_metrics": {
+      "sliding_window": {
+        "ssa": {
+          "variance": 0.01855756483846641,
+          "std_dev": 0.13622615328367166,
+          "percentile_90": 0.37530070543289185,
+          "percentile_10": 0.009246990084648132,
+          "unreliability": 0.3660537153482437
+        },
+        "bleu": {
+          "variance": 0.00014492735115956986,
+          "std_dev": 0.012038577621943958,
+          "percentile_90": 0.03005799339448764,
+          "percentile_10": 0.0,
+          "unreliability": 0.03005799339448764
+        },
+        "rouge": {
+          "variance": 0.004459676526948386,
+          "std_dev": 0.06678080957092679,
+          "percentile_90": 0.1904761904761905,
+          "percentile_10": 0.0,
+          "unreliability": 0.1904761904761905
+        }
+      },
+      "summarization": {
+        "ssa": {
+          "variance": 0.0184181780341626,
+          "std_dev": 0.13571358824437071,
+          "percentile_90": 0.37530070543289185,
+          "percentile_10": 0.009246990084648132,
+          "unreliability": 0.3660537153482437
+        },
+        "bleu": {
+          "variance": 0.0001324310876964031,
+          "std_dev": 0.011507870684727176,
+          "percentile_90": 0.026643211213888948,
+          "percentile_10": 0.0,
+          "unreliability": 0.026643211213888948
+        },
+        "rouge": {
+          "variance": 0.004545343133993145,
+          "std_dev": 0.06741915999174972,
+          "percentile_90": 0.1904761904761905,
+          "percentile_10": 0.0,
+          "unreliability": 0.1904761904761905
+        }
+      },
+      "full_history": {
+        "ssa": {
+          "variance": 0.014745558614168125,
+          "std_dev": 0.12143129174215403,
+          "percentile_90": 0.3370842933654785,
+          "percentile_10": 0.009246990084648132,
+          "unreliability": 0.3278373032808304
+        },
+        "bleu": {
+          "variance": 9.813413671029005e-05,
+          "std_dev": 0.009906267546876072,
+          "percentile_90": 0.025540496664715903,
+          "percentile_10": 0.0,
+          "unreliability": 0.025540496664715903
+        },
+        "rouge": {
+          "variance": 0.00299699642425363,
+          "std_dev": 0.0547448301143919,
+          "percentile_90": 0.13953488372093023,
+          "percentile_10": 0.0,
+          "unreliability": 0.13953488372093023
+        }
+      },
+      "entity_extraction": {
+        "ssa": {
+          "variance": 0.019600549848167396,
+          "std_dev": 0.1400019637296827,
+          "percentile_90": 0.37530070543289185,
+          "percentile_10": 0.0027167880907654762,
+          "unreliability": 0.37258391734212637
+        },
+        "bleu": {
+          "variance": 0.00015490153146507213,
+          "std_dev": 0.012445944378192927,
+          "percentile_90": 0.030098043843528287,
+          "percentile_10": 0.0,
+          "unreliability": 0.030098043843528287
+        },
+        "rouge": {
+          "variance": 0.004188784008413065,
+          "std_dev": 0.0647208158818557,
+          "percentile_90": 0.1904761904761905,
+          "percentile_10": 0.0,
+          "unreliability": 0.1904761904761905
+        }
+      },
+      "keyword_extraction": {
+        "ssa": {
+          "variance": 0.0228111706164442,
+          "std_dev": 0.15103367378318056,
+          "percentile_90": 0.41290050745010376,
+          "percentile_10": -0.012279498390853405,
+          "unreliability": 0.42518000584095716
+        },
+        "bleu": {
+          "variance": 0.00016706901570622806,
+          "std_dev": 0.012925518005334567,
+          "percentile_90": 0.034585921141027355,
+          "percentile_10": 0.0,
+          "unreliability": 0.034585921141027355
+        },
+        "rouge": {
+          "variance": 0.007582343774569232,
+          "std_dev": 0.08707665458990275,
+          "percentile_90": 0.22222222222222224,
+          "percentile_10": 0.0,
+          "unreliability": 0.22222222222222224
+        }
+      },
+      "adaptive_router": {
+        "ssa": {
+          "variance": 0.01998644031450787,
+          "std_dev": 0.14137340738097767,
+          "percentile_90": 0.4056892991065979,
+          "percentile_10": 0.037475328892469406,
+          "unreliability": 0.3682139702141285
+        },
+        "bleu": {
+          "variance": 0.00021031003096353128,
+          "std_dev": 0.014502069885486392,
+          "percentile_90": 0.030098043843528287,
+          "percentile_10": 0.0,
+          "unreliability": 0.030098043843528287
+        },
+        "rouge": {
+          "variance": 0.005659248358664813,
+          "std_dev": 0.07522797590434567,
+          "percentile_90": 0.23529411764705882,
+          "percentile_10": 0.0,
+          "unreliability": 0.23529411764705882
+        }
+      }
+    },
+    "performance_by_turn_position": {
+      "sliding_window": {
+        "early": {
+          "ssa": 0.18744547947102952,
+          "bleu": 0.015507293995078053,
+          "rouge": 0.09597187984677188
+        },
+        "middle": {
+          "ssa": 0.16675997480298532,
+          "bleu": 0.016814166838326674,
+          "rouge": 0.08283264107315175
+        },
+        "late": {
+          "ssa": 0.0,
+          "bleu": 0.0,
+          "rouge": 0.0
+        }
+      },
+      "summarization": {
+        "early": {
+          "ssa": 0.18744547947102952,
+          "bleu": 0.015507293995078053,
+          "rouge": 0.09597187984677188
+        },
+        "middle": {
+          "ssa": 0.15581748408801627,
+          "bleu": 0.017799611407102737,
+          "rouge": 0.09112500233425799
+        },
+        "late": {
+          "ssa": 0.0,
+          "bleu": 0.0,
+          "rouge": 0.0
+        }
+      },
+      "full_history": {
+        "early": {
+          "ssa": 0.17351468996558753,
+          "bleu": 0.016307717956041527,
+          "rouge": 0.09554219252013305
+        },
+        "middle": {
+          "ssa": 0.13461964662102135,
+          "bleu": 0.015959819448575687,
+          "rouge": 0.06814627040671632
+        },
+        "late": {
+          "ssa": 0.0,
+          "bleu": 0.0,
+          "rouge": 0.0
+        }
+      },
+      "entity_extraction": {
+        "early": {
+          "ssa": 0.19045379719076058,
+          "bleu": 0.016202533304278836,
+          "rouge": 0.09406444716941167
+        },
+        "middle": {
+          "ssa": 0.1656011983639363,
+          "bleu": 0.016948182475585372,
+          "rouge": 0.0864419919236158
+        },
+        "late": {
+          "ssa": 0.0,
+          "bleu": 0.0,
+          "rouge": 0.0
+        }
+      },
+      "keyword_extraction": {
+        "early": {
+          "ssa": 0.23819783508467177,
+          "bleu": 0.01761335513941361,
+          "rouge": 0.10488734815288017
+        },
+        "middle": {
+          "ssa": 0.15220169248906049,
+          "bleu": 0.01894714395195705,
+          "rouge": 0.10249358530061853
+        },
+        "late": {
+          "ssa": 0.0,
+          "bleu": 0.0,
+          "rouge": 0.0
+        }
+      },
+      "adaptive_router": {
+        "early": {
+          "ssa": 0.24229599038759866,
+          "bleu": 0.021792510905404242,
+          "rouge": 0.14088758494598153
+        },
+        "middle": {
+          "ssa": 0.17598597327190818,
+          "bleu": 0.019235868716518976,
+          "rouge": 0.08739011373781438
+        },
+        "late": {
+          "ssa": 0.0,
+          "bleu": 0.0,
+          "rouge": 0.0
+        }
+      }
+    },
+    "performance_degradation": {
+      "sliding_window": {
+        "ssa": 0.0,
+        "bleu": 0.0,
+        "rouge": 0.0
+      },
+      "summarization": {
+        "ssa": 0.0,
+        "bleu": 0.0,
+        "rouge": 0.0
+      },
+      "full_history": {
+        "ssa": 0.0,
+        "bleu": 0.0,
+        "rouge": 0.0
+      },
+      "entity_extraction": {
+        "ssa": 0.0,
+        "bleu": 0.0,
+        "rouge": 0.0
+      },
+      "keyword_extraction": {
+        "ssa": 0.0,
+        "bleu": 0.0,
+        "rouge": 0.0
+      },
+      "adaptive_router": {
+        "ssa": 0.0,
+        "bleu": 0.0,
+        "rouge": 0.0
+      }
+    }
+  }
+]
