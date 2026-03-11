@@ -143,6 +143,18 @@ def build_adaptive_router_context(history_for_context, contexts_by_method, turn_
         'keyword_extraction': 0.0
     }
 
+    # Short dialogs: recency usually matters most.
+    if history_len <= exp_config.get('window_size', 4) + 1:
+        method_scores['sliding_window'] += 3.0
+
+    # Mid-length dialogs: summary and entity cues become useful.
+    if history_len > exp_config.get('context_window_size', 5):
+        method_scores['summarization'] += 2.0
+        method_scores['entity_extraction'] += 1.0
+
+    # Longer dialogs: full-history and summarization become more relevant.
+    if history_len >= 10 or len(history_text) > 900:
+        method_scores['full_history'] += 2.5
 def generate_response(
     model,
     tokenizer,
