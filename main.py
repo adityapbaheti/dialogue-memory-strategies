@@ -155,6 +155,18 @@ def build_adaptive_router_context(history_for_context, contexts_by_method, turn_
     # Longer dialogs: full-history and summarization become more relevant.
     if history_len >= 10 or len(history_text) > 900:
         method_scores['full_history'] += 2.5
+        method_scores['summarization'] += 1.5
+
+    # If language is repetitive (low lexical diversity), emphasize keywords.
+    if unique_ratio < 0.45:
+        method_scores['keyword_extraction'] += 2.0
+    else:
+        method_scores['full_history'] += 0.8
+
+    # If many named-like tokens show up, entities likely matter.
+    if entity_density > 0.12:
+        method_scores['entity_extraction'] += 2.2
+
 def generate_response(
     model,
     tokenizer,
