@@ -167,6 +167,18 @@ def build_adaptive_router_context(history_for_context, contexts_by_method, turn_
     if entity_density > 0.12:
         method_scores['entity_extraction'] += 2.2
 
+    # Late turns often benefit from compressed memory.
+    if turn_idx >= 12:
+        method_scores['summarization'] += 1.5
+
+    ranked_methods = sorted(method_scores.items(), key=lambda item: item[1], reverse=True)
+    top_method = ranked_methods[0][0]
+    second_method = ranked_methods[1][0]
+
+    router_mode = exp_config.get('adaptive_router_mode', 'blend_top2')
+    if router_mode == 'pick_best':
+        return contexts_by_method[top_method], {'selected_methods': [top_method]}
+
 def generate_response(
     model,
     tokenizer,
