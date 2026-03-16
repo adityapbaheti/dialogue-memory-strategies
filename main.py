@@ -179,6 +179,13 @@ def build_adaptive_router_context(history_for_context, contexts_by_method, turn_
     if router_mode == 'pick_best':
         return contexts_by_method[top_method], {'selected_methods': [top_method]}
 
+    # Default: blend top-2 methods to hedge against routing mistakes.
+    blended_context = (
+        f"[Primary memory from {top_method}]\n{contexts_by_method[top_method]}\n\n"
+        f"[Secondary memory from {second_method}]\n{contexts_by_method[second_method]}"
+    )
+    return blended_context, {'selected_methods': [top_method, second_method]}
+
 def generate_response(
     model,
     tokenizer,
