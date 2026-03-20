@@ -23,3 +23,7 @@ warnings.filterwarnings("ignore")
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
 log = logging.getLogger(__name__)
 
+# ── Reproducibility ───────────────────────────────────────────────────────────
+SEED = 42
+random.seed(SEED); torch.manual_seed(SEED)
+
