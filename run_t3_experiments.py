@@ -27,3 +27,14 @@ log = logging.getLogger(__name__)
 SEED = 42
 random.seed(SEED); torch.manual_seed(SEED)
 
+# ── Device ────────────────────────────────────────────────────────────────────
+def get_device():
+    if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+        return "mps"
+    if torch.cuda.is_available():
+        return "cuda"
+    return "cpu"
+
+DEVICE = get_device()
+log.info(f"Device: {DEVICE}")
+
