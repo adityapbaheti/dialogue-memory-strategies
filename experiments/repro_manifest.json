@@ -1,0 +1,42 @@
+{
+  "protocol_id": "late-feb-early-march-v1",
+  "seed": 42,
+  "default_configuration": "FAST_CONFIG",
+  "max_models_per_run": 1,
+  "dataset_policy": {
+    "dataset_name": "blended_skill_talk",
+    "split_rule": "fixed slice in config or override only",
+    "note": "Do not change split rule between strategy comparisons in the same report."
+  },
+  "evaluation_policy": {
+    "primary_metric": "ssa",
+    "secondary_metrics": [
+      "bleu",
+      "rouge"
+    ],
+    "note": "Use same metrics and preprocessing across all strategies."
+  },
+  "experiment_matrix": {
+    "models": [
+      "Qwen2.5-0.5B-Instruct",
+      "TinyLlama-1.1B-Chat"
+    ],
+    "strategies": [
+      "sliding_window",
+      "summarization",
+      "full_history",
+      "entity_extraction",
+      "keyword_extraction"
+    ],
+    "window_sizes": [
+      3,
+      5,
+      7
+    ]
+  },
+  "reporting_requirements": [
+    "Record model name and seed in each run output",
+    "Keep run settings fixed when comparing strategies",
+    "Report runtime and sample count with scores"
+  ]
+}
