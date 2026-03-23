@@ -38,3 +38,18 @@ def get_device():
 DEVICE = get_device()
 log.info(f"Device: {DEVICE}")
 
+# ── NLTK ──────────────────────────────────────────────────────────────────────
+for pkg in ["punkt", "stopwords", "punkt_tab"]:
+    try: nltk.data.find(f"tokenizers/{pkg}")
+    except LookupError: nltk.download(pkg, quiet=True)
+STOP_WORDS = set(stopwords.words("english"))
+
+# ── Shared models (loaded once) ───────────────────────────────────────────────
+log.info("Loading shared tools …")
+SUMMARIZER = pipeline("summarization", model="sshleifer/distilbart-cnn-6-6",
+                      device=0 if DEVICE == "cuda" else -1)
+SSA_MODEL = SentenceTransformer("all-MiniLM-L6-v2")
+NLP = spacy.load("en_core_web_sm")
+ROUGE = rs_module.RougeScorer(["rouge1", "rougeL"], use_stemmer=True)
+log.info("Shared tools ready.")
+
