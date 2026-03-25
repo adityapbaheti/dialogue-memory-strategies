@@ -53,3 +53,23 @@ NLP = spacy.load("en_core_web_sm")
 ROUGE = rs_module.RougeScorer(["rouge1", "rougeL"], use_stemmer=True)
 log.info("Shared tools ready.")
 
+# ── Context builders ──────────────────────────────────────────────────────────
+
+def ctx_sliding(history, window):
+    return " ".join(history[-window:])
+
+_summary_cache = {}
+def ctx_summary(history, window, conv_id):
+    sliding = ctx_sliding(history, window)
+    if len(history) <= window:
+        return sliding
+    key = (conv_id, len(history))
+    if key not in _summary_cache:
+        text = " ".join(history)[-400:]
+        try:
+            out = SUMMARIZER(text, max_length=30, min_length=8, do_sample=False, truncation=True)
+            _summary_cache[key] = out[0]["summary_text"]
+        except Exception:
+            _summary_cache[key] = sliding
+    return _summary_cache[key] + " " + sliding
+
