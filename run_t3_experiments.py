@@ -78,3 +78,18 @@ def ctx_full(history, tokenizer, max_tok=400):
     ids = tokenizer.encode(text, truncation=True, max_length=max_tok)
     return tokenizer.decode(ids, skip_special_tokens=True)
 
+def ctx_entity(history, window):
+    sliding = ctx_sliding(history, window)
+    text = " ".join(history)[-800:]
+    try:
+        doc = NLP(text)
+        ents = list(dict.fromkeys(
+            e.text for e in doc.ents
+            if e.label_ in {"PERSON","ORG","GPE","LOC","NORP","PRODUCT","EVENT"}
+        ))[:12]
+        if ents:
+            return "Entities: " + ", ".join(ents) + ". Context: " + sliding
+    except Exception:
+        pass
+    return sliding
+
