@@ -73,3 +73,8 @@ def ctx_summary(history, window, conv_id):
             _summary_cache[key] = sliding
     return _summary_cache[key] + " " + sliding
 
+def ctx_full(history, tokenizer, max_tok=400):
+    text = " ".join(history)
+    ids = tokenizer.encode(text, truncation=True, max_length=max_tok)
+    return tokenizer.decode(ids, skip_special_tokens=True)
+
