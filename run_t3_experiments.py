@@ -93,3 +93,16 @@ def ctx_entity(history, window):
         pass
     return sliding
 
+def ctx_keyword(history, window, top_k=20):
+    sliding = ctx_sliding(history, window)
+    text = " ".join(history)[-800:]
+    try:
+        tokens = [w for w in word_tokenize(text.lower())
+                  if w.isalpha() and w not in STOP_WORDS and len(w) > 2]
+        kws = [w for w, _ in Counter(tokens).most_common(top_k)]
+        if kws:
+            return "Keywords: " + ", ".join(kws) + ". Context: " + sliding
+    except Exception:
+        pass
+    return sliding
+
