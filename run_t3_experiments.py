@@ -106,3 +106,16 @@ def ctx_keyword(history, window, top_k=20):
         pass
     return sliding
 
+def ctx_adaptive(history, window, conv_id, tokenizer, turn_idx,
+                  all_ctxs):
+    """Deterministic router: pick or blend strategies based on dialogue state."""
+    n = len(history)
+    text = " ".join(history)
+    tokens_list = text.split()
+    unique_ratio = len(set(tokens_list)) / max(1, len(tokens_list))
+    cap_density = sum(1 for t in tokens_list if t[:1].isupper()) / max(1, len(tokens_list))
+
+    scores = {k: 0.0 for k in all_ctxs}
+    # Short dialog → recency
+    if n <= window + 1:
+        scores["sliding"] += 3.0
