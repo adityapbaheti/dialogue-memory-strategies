@@ -119,3 +119,16 @@ def ctx_adaptive(history, window, conv_id, tokenizer, turn_idx,
     # Short dialog → recency
     if n <= window + 1:
         scores["sliding"] += 3.0
+    # Mid dialog → compression helps
+    if n > window:
+        scores["summary"] += 2.0
+        scores["entity"] += 1.0
+    # Long dialog → full history or summary
+    if n >= 10 or len(text) > 700:
+        scores["full"] += 2.5
+        scores["summary"] += 1.5
+    # Low lexical diversity → keywords
+    if unique_ratio < 0.45:
+        scores["keyword"] += 2.0
+    else:
+        scores["full"] += 0.8
