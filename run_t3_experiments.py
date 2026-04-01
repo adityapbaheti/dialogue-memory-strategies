@@ -132,3 +132,17 @@ def ctx_adaptive(history, window, conv_id, tokenizer, turn_idx,
         scores["keyword"] += 2.0
     else:
         scores["full"] += 0.8
+    # High entity density → entity memory
+    if cap_density > 0.12:
+        scores["entity"] += 2.2
+    # Late turns → compression
+    if turn_idx >= 10:
+        scores["summary"] += 1.5
+
+    ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+    top, second = ranked[0][0], ranked[1][0]
+    # Blend top-2
+    ctx = (f"[Primary:{top}]\n{all_ctxs[top]}\n"
+           f"[Secondary:{second}]\n{all_ctxs[second]}")
+    return ctx
+
