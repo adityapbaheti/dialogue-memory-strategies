@@ -146,3 +146,15 @@ def ctx_adaptive(history, window, conv_id, tokenizer, turn_idx,
            f"[Secondary:{second}]\n{all_ctxs[second]}")
     return ctx
 
+# ── Generation ────────────────────────────────────────────────────────────────
+
+def build_input(tokenizer, ctx, is_instruct):
+    if is_instruct and hasattr(tokenizer, "apply_chat_template") and tokenizer.chat_template:
+        msgs = [
+            {"role": "system", "content": "You are a helpful dialogue assistant."},
+            {"role": "user", "content": f"Continue this conversation:\n{ctx}"}
+        ]
+        return tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+    eos = tokenizer.eos_token or ""
+    return ctx + eos
+
