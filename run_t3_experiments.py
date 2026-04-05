@@ -158,3 +158,33 @@ def build_input(tokenizer, ctx, is_instruct):
     eos = tokenizer.eos_token or ""
     return ctx + eos
 
+def generate_batch(model, tokenizer, ctx_dict, max_new=20, is_instruct=False):
+    """Generate responses for all contexts in one batched forward pass."""
+    keys = list(ctx_dict.keys())
+    texts = [build_input(tokenizer, ctx_dict[k], is_instruct) for k in keys]
+    try:
+        enc = tokenizer(texts, return_tensors="pt", padding=True,
+                        truncation=True, max_length=512)
+        input_ids = enc["input_ids"].to(DEVICE)
+        attn = enc.get("attention_mask")
+        if attn is not None:
+            attn = attn.to(DEVICE)
+        with torch.no_grad():
+            out = model.generate(
+                input_ids, attention_mask=attn,
+                max_new_tokens=max(1, min(max_new, 40)),
+                pad_token_id=tokenizer.eos_token_id,
+                eos_token_id=tokenizer.eos_token_id,
+                do_sample=False, num_beams=1, no_repeat_ngram_size=2
+            )
+        responses = {}
+        for i, k in enumerate(keys):
+            prompt_len = int(attn[i].sum()) if attn is not None else input_ids.shape[-1]
+            new_toks = out[i, prompt_len:]
+            resp = tokenizer.decode(new_toks, skip_special_tokens=True).strip()
+            responses[k] = resp[:120] if resp else ""
+        return responses
+    except Exception as e:
+        log.warning(f"Batch gen failed: {e}, returning empty")
+        return {k: "" for k in keys}
+
