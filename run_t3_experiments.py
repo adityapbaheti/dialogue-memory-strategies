@@ -188,3 +188,24 @@ def generate_batch(model, tokenizer, ctx_dict, max_new=20, is_instruct=False):
         log.warning(f"Batch gen failed: {e}, returning empty")
         return {k: "" for k in keys}
 
+# ── Scoring ───────────────────────────────────────────────────────────────────
+
+def score_response(response, reference):
+    if not response:
+        return 0.0, 0.0, 0.0
+    try:
+        ref_emb = SSA_MODEL.encode(reference, convert_to_tensor=True, show_progress_bar=False)
+        rsp_emb = SSA_MODEL.encode(response,  convert_to_tensor=True, show_progress_bar=False)
+        ssa = float(util.pytorch_cos_sim(ref_emb, rsp_emb))
+    except Exception:
+        ssa = 0.0
+    try:
+        bleu = sacrebleu.sentence_bleu(response, [reference]).score / 100.0
+    except Exception:
+        bleu = 0.0
+    try:
+        rouge = ROUGE.score(reference, response)["rougeL"].fmeasure
+    except Exception:
+        rouge = 0.0
+    return ssa, bleu, rouge
+
