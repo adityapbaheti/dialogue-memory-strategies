@@ -209,3 +209,16 @@ def score_response(response, reference):
         rouge = 0.0
     return ssa, bleu, rouge
 
+# ── Core experiment runner ────────────────────────────────────────────────────
+
+def run_strategy_comparison(model_name, model_label, is_instruct,
+                             n_convs=40, window=5, max_turns=12,
+                             max_new_tokens=20):
+    """Compare all 6 strategies on n_convs conversations."""
+    log.info(f"\n{'='*60}")
+    log.info(f"STRATEGY COMPARISON | {model_label} | {n_convs} convs | window={window}")
+    log.info(f"{'='*60}")
+
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
