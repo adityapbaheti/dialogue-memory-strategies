@@ -222,3 +222,15 @@ def run_strategy_comparison(model_name, model_label, is_instruct,
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
+    model = AutoModelForCausalLM.from_pretrained(model_name)
+    model.eval()
+    if DEVICE in ("cuda", "mps"):
+        model = model.to(DEVICE)
+
+    dataset = load_dataset("blended_skill_talk", split="train[:120]")
+
+    STRATEGIES = ["sliding", "summary", "full", "entity", "keyword", "adaptive"]
+    scores = {s: [] for s in STRATEGIES}
+    conv_count = 0
+    t0 = time.time()
+
