@@ -234,3 +234,15 @@ def run_strategy_comparison(model_name, model_label, is_instruct,
     conv_count = 0
     t0 = time.time()
 
+    for sample in dataset:
+        if conv_count >= n_convs:
+            break
+        turns = []
+        for u in (sample.get("previous_utterance") or []):
+            turns.append(u)
+        for m in (sample.get("free_messages") or []):
+            turns.append(m)
+        if len(turns) < 3:
+            continue
+
+        history = []
