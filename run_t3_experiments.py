@@ -246,3 +246,18 @@ def run_strategy_comparison(model_name, model_label, is_instruct,
             continue
 
         history = []
+        conv_id = conv_count
+
+        for t_idx in range(1, min(len(turns), max_turns)):
+            history.append(turns[t_idx - 1])
+            reference = turns[t_idx]
+            hist = history[:]
+
+            # Build all contexts
+            ctxs = {
+                "sliding":  ctx_sliding(hist, window),
+                "summary":  ctx_summary(hist, window, conv_id),
+                "full":     ctx_full(hist, tokenizer),
+                "entity":   ctx_entity(hist, window),
+                "keyword":  ctx_keyword(hist, window),
+            }
