@@ -261,3 +261,17 @@ def run_strategy_comparison(model_name, model_label, is_instruct,
                 "entity":   ctx_entity(hist, window),
                 "keyword":  ctx_keyword(hist, window),
             }
+            ctxs["adaptive"] = ctx_adaptive(hist, window, conv_id, tokenizer, t_idx, ctxs)
+
+            responses = generate_batch(model, tokenizer, ctxs,
+                                        max_new=max_new_tokens,
+                                        is_instruct=is_instruct)
+
+            for strat, resp in responses.items():
+                ssa, bleu, rouge = score_response(resp, reference)
+                pos = "early" if t_idx < 5 else ("middle" if t_idx < 12 else "late")
+                scores[strat].append({
+                    "ssa": ssa, "bleu": bleu, "rouge": rouge,
+                    "turn": t_idx, "position": pos
+                })
+
