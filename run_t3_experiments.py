@@ -275,3 +275,15 @@ def run_strategy_comparison(model_name, model_label, is_instruct,
                     "turn": t_idx, "position": pos
                 })
 
+        conv_count += 1
+        if conv_count % 10 == 0:
+            elapsed = time.time() - t0
+            log.info(f"  {conv_count}/{n_convs} convs done in {elapsed:.0f}s")
+
+    elapsed = time.time() - t0
+    log.info(f"Done: {conv_count} convs, {elapsed:.0f}s")
+
+    # Aggregate
+    def agg(lst):
+        if not lst: return {}
+        n = len(lst)
