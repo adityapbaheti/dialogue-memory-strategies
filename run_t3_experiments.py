@@ -287,3 +287,28 @@ def run_strategy_comparison(model_name, model_label, is_instruct,
     def agg(lst):
         if not lst: return {}
         n = len(lst)
+        ssas = [x["ssa"] for x in lst]
+        mean_ssa = sum(ssas) / n
+        std_ssa = (sum((x - mean_ssa)**2 for x in ssas) / n) ** 0.5
+        sorted_s = sorted(ssas)
+        p10 = sorted_s[max(0, int(n * 0.1))]
+        p90 = sorted_s[min(n-1, int(n * 0.9))]
+        return {
+            "ssa_mean": round(mean_ssa, 5),
+            "ssa_std":  round(std_ssa, 5),
+            "ssa_p10":  round(p10, 5),
+            "ssa_p90":  round(p90, 5),
+            "unreliability": round(p90 - p10, 5),
+            "bleu_mean": round(sum(x["bleu"] for x in lst) / n, 5),
+            "rouge_mean": round(sum(x["rouge"] for x in lst) / n, 5),
+            "n": n,
+            "by_position": {
+                pos: {
+                    "ssa_mean": round(sum(x["ssa"] for x in lst if x["position"]==pos) /
+                                     max(1, sum(1 for x in lst if x["position"]==pos)), 5),
+                    "n": sum(1 for x in lst if x["position"]==pos)
+                }
+                for pos in ["early", "middle", "late"]
+            }
+        }
+
