@@ -312,3 +312,14 @@ def run_strategy_comparison(model_name, model_label, is_instruct,
             }
         }
 
+    return {
+        "experiment": "strategy_comparison",
+        "model": model_label,
+        "n_convs": conv_count,
+        "window": window,
+        "seed": SEED,
+        "elapsed_s": round(elapsed, 1),
+        "strategies": {s: agg(scores[s]) for s in STRATEGIES}
+    }
+
+
