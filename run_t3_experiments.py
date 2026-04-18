@@ -323,3 +323,15 @@ def run_strategy_comparison(model_name, model_label, is_instruct,
     }
 
 
+def run_window_sweep(model_name, model_label, is_instruct,
+                      n_convs=30, windows=(3, 5, 7, 10),
+                      max_turns=12, max_new_tokens=20):
+    """Window-size sweep using sliding-window strategy."""
+    log.info(f"\n{'='*60}")
+    log.info(f"WINDOW SWEEP | {model_label} | {n_convs} convs")
+    log.info(f"{'='*60}")
+
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    model = AutoModelForCausalLM.from_pretrained(model_name)
