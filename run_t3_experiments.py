@@ -335,3 +335,16 @@ def run_window_sweep(model_name, model_label, is_instruct,
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     model = AutoModelForCausalLM.from_pretrained(model_name)
+    model.eval()
+    if DEVICE in ("cuda", "mps"):
+        model = model.to(DEVICE)
+
+    dataset = load_dataset("blended_skill_talk", split="train[120:250]")
+
+    scores = {w: [] for w in windows}
+    conv_count = 0
+    t0 = time.time()
+
+    for sample in dataset:
+        if conv_count >= n_convs:
+            break
