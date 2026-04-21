@@ -348,3 +348,15 @@ def run_window_sweep(model_name, model_label, is_instruct,
     for sample in dataset:
         if conv_count >= n_convs:
             break
+        turns = []
+        for u in (sample.get("previous_utterance") or []):
+            turns.append(u)
+        for m in (sample.get("free_messages") or []):
+            turns.append(m)
+        if len(turns) < 3:
+            continue
+
+        history = []
+        for t_idx in range(1, min(len(turns), max_turns)):
+            history.append(turns[t_idx - 1])
+            reference = turns[t_idx]
