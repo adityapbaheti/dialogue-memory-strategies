@@ -360,3 +360,15 @@ def run_window_sweep(model_name, model_label, is_instruct,
         for t_idx in range(1, min(len(turns), max_turns)):
             history.append(turns[t_idx - 1])
             reference = turns[t_idx]
+            hist = history[:]
+
+            ctxs = {w: ctx_sliding(hist, w) for w in windows}
+            responses = generate_batch(model, tokenizer, ctxs,
+                                        max_new=max_new_tokens,
+                                        is_instruct=is_instruct)
+
+            for w, resp in responses.items():
+                ssa, bleu, rouge = score_response(resp, reference)
+                scores[w].append({"ssa": ssa, "bleu": bleu, "rouge": rouge})
+
+        conv_count += 1
