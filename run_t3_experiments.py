@@ -372,3 +372,15 @@ def run_window_sweep(model_name, model_label, is_instruct,
                 scores[w].append({"ssa": ssa, "bleu": bleu, "rouge": rouge})
 
         conv_count += 1
+        if conv_count % 10 == 0:
+            log.info(f"  {conv_count}/{n_convs} convs")
+
+    elapsed = time.time() - t0
+    log.info(f"Window sweep done: {conv_count} convs, {elapsed:.0f}s")
+
+    def agg(lst):
+        if not lst: return {}
+        n = len(lst)
+        ssas = [x["ssa"] for x in lst]
+        mean = sum(ssas) / n
+        std = (sum((x - mean)**2 for x in ssas) / n) ** 0.5
