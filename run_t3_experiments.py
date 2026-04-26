@@ -384,3 +384,21 @@ def run_window_sweep(model_name, model_label, is_instruct,
         ssas = [x["ssa"] for x in lst]
         mean = sum(ssas) / n
         std = (sum((x - mean)**2 for x in ssas) / n) ** 0.5
+        return {
+            "ssa_mean": round(mean, 5),
+            "ssa_std":  round(std, 5),
+            "bleu_mean": round(sum(x["bleu"] for x in lst) / n, 5),
+            "rouge_mean": round(sum(x["rouge"] for x in lst) / n, 5),
+            "n": n
+        }
+
+    return {
+        "experiment": "window_sweep",
+        "model": model_label,
+        "n_convs": conv_count,
+        "seed": SEED,
+        "elapsed_s": round(elapsed, 1),
+        "windows": {str(w): agg(scores[w]) for w in windows}
+    }
+
+
