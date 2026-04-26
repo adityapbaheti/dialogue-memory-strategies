@@ -402,3 +402,15 @@ def run_window_sweep(model_name, model_label, is_instruct,
     }
 
 
+# ── Main ──────────────────────────────────────────────────────────────────────
+
+if __name__ == "__main__":
+    results = []
+
+    # 1. Strategy comparison — Qwen2.5-0.5B-Instruct
+    r1 = run_strategy_comparison(
+        model_name="Qwen/Qwen2.5-0.5B-Instruct",
+        model_label="Qwen2.5-0.5B-Instruct",
+        is_instruct=True,
+        n_convs=40, window=5, max_turns=12, max_new_tokens=20
+    )
