@@ -414,3 +414,21 @@ if __name__ == "__main__":
         is_instruct=True,
         n_convs=40, window=5, max_turns=12, max_new_tokens=20
     )
+    results.append(r1)
+
+    # 2. Strategy comparison — TinyLlama-1.1B-Chat
+    r2 = run_strategy_comparison(
+        model_name="TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        model_label="TinyLlama-1.1B-Chat",
+        is_instruct=True,
+        n_convs=40, window=5, max_turns=12, max_new_tokens=20
+    )
+    results.append(r2)
+
+    # 3. Window sweep — Qwen2.5-0.5B-Instruct
+    r3 = run_window_sweep(
+        model_name="Qwen/Qwen2.5-0.5B-Instruct",
+        model_label="Qwen2.5-0.5B-Instruct",
+        is_instruct=True,
+        n_convs=30, windows=(3, 5, 7, 10), max_turns=12, max_new_tokens=20
+    )
