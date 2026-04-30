@@ -444,3 +444,15 @@ if __name__ == "__main__":
     print("\n" + "="*60)
     print("STRATEGY COMPARISON RESULTS")
     print("="*60)
+    for r in results:
+        if r["experiment"] != "strategy_comparison":
+            continue
+        print(f"\n{r['model']} ({r['n_convs']} convs)")
+        strats = sorted(r["strategies"].items(),
+                        key=lambda x: x[1].get("ssa_mean", 0), reverse=True)
+        for s, v in strats:
+            print(f"  {s:12s}  SSA={v.get('ssa_mean','?'):.4f}  "
+                  f"std={v.get('ssa_std','?'):.4f}  n={v.get('n','?')}")
+
+    print("\n" + "="*60)
+    print("WINDOW SWEEP RESULTS")
