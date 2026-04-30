@@ -432,3 +432,15 @@ if __name__ == "__main__":
         is_instruct=True,
         n_convs=30, windows=(3, 5, 7, 10), max_turns=12, max_new_tokens=20
     )
+    results.append(r3)
+
+    # Save
+    out_path = "t3_results.json"
+    with open(out_path, "w") as f:
+        json.dump(results, f, indent=2)
+    log.info(f"\nAll done. Results → {out_path}")
+
+    # Quick summary
+    print("\n" + "="*60)
+    print("STRATEGY COMPARISON RESULTS")
+    print("="*60)
