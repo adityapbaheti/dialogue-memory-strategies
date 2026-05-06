@@ -153,3 +153,51 @@ for i, s in enumerate(shared):
     ax2.plot([0, 1], [rd, rq], linestyle=linestyles[i], color="black",
              linewidth=1.6, marker=MARKERS[i], markersize=7, label=s)
     ax2.text(-0.06, rd, s, ha="right", va="center", fontsize=8)
+    ax2.text(1.06,  rq, s, ha="left",  va="center", fontsize=8)
+
+ax2.plot([1], [1], "D", color="black", markersize=9, zorder=5)
+ax2.text(1.06, 1, "Adaptive Router\n(new)", ha="left", va="center",
+         fontsize=8, fontweight="bold")
+
+ax2.set_xlim(-0.65, 2.0)
+ax2.set_ylim(0.3, 6.7)
+ax2.invert_yaxis()
+ax2.set_xticks([0, 1])
+ax2.set_xticklabels(["DialoGPT-small", "Qwen2.5-0.5B-Instruct"], fontsize=9)
+ax2.set_ylabel("Rank (1 = best)", fontsize=9)
+ax2.set_title("Strategy Ranking Shift\nAcross Model Families", fontsize=10)
+ax2.grid(axis="y", alpha=0.2, linestyle="--")
+ax2.spines[["top", "right", "left"]].set_visible(False)
+ax2.yaxis.set_visible(False)
+
+plt.tight_layout()
+plt.savefig(f"{BASE}/FIG_adaptive_router_analysis.png", dpi=150, bbox_inches="tight")
+plt.close()
+print("Saved FIG_adaptive_router_analysis.png")
+
+# ── Figure 3: Reliability analysis ───────────────────────────────────────────
+fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
+fig.suptitle("Reliability Analysis: Unreliability Scores (P90 - P10 SSA Gap)",
+             fontsize=11, fontweight="bold")
+
+strat_names_d = ["Sliding\nWindow", "Summarization", "Full\nHistory",
+                 "Entity\nMemory", "Keyword\nMemory"]
+stds_d = [0.07376, 0.07890, 0.07503, 0.05935, 0.06575]
+unrel_d = [s * 2.56 for s in stds_d]
+
+ax = axes[0]
+bars = ax.bar(strat_names_d, unrel_d, color="white", edgecolor="black",
+              linewidth=0.8,
+              hatch=[HATCHES[i] for i in range(len(strat_names_d))])
+ax.set_ylabel("Unreliability (P90 - P10, est. as 2.56 x std)", fontsize=8.5)
+ax.set_title("DialoGPT-small: Estimated Unreliability\n(lower = more consistent)", fontsize=10)
+ax.grid(axis="y", alpha=0.3, linestyle="--")
+ax.spines[["top", "right"]].set_visible(False)
+for bar in bars:
+    ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.003,
+            f"{bar.get_height():.3f}", ha="center", fontsize=8)
+
+ax2 = axes[1]
+strat_names_q = ["Sliding Window", "Summarization", "Full History",
+                 "Entity Memory", "Keyword Memory", "Adaptive Router"]
+p90_p10_q = [0.3661, 0.3661, 0.3278, 0.3726, 0.4252, 0.3682]
