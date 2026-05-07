@@ -261,3 +261,42 @@ y = np.arange(len(_s_labels))
 ax.barh(y, _s_means, xerr=_s_stds, color="white", edgecolor="black",
         linewidth=0.8, capsize=3, height=0.55,
         hatch=[HATCHES[i % len(HATCHES)] for i in range(len(_s_labels))])
+ax.set_yticks(list(y))
+ax.set_yticklabels(_s_labels, fontsize=9)
+ax.invert_yaxis()
+ax.set_xlabel("SSA (mean +/- 1 std)", fontsize=9)
+ax.set_title("Strategy Ranking by SSA (DialoGPT-small)", fontsize=11)
+ax.grid(axis="x", linestyle="--", alpha=0.4)
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+fig.savefig(f"{BASE}/FIG_strategy_bw.png", dpi=150, bbox_inches="tight")
+plt.close()
+print("Saved FIG_strategy_bw.png")
+
+# Degradation
+_da = _r["degradation_analysis"]["results"]
+_strats = list(_da.keys())
+_d_labels = [s.replace("_", " ").title() for s in _strats]
+_early_m = [_da[s]["early"]["mean"]    for s in _strats]
+_early_n = [_da[s]["early"]["samples"] for s in _strats]
+
+fig, ax1 = plt.subplots(figsize=(7, 4))
+xd = np.arange(len(_d_labels))
+ax1.bar(xd, _early_m, color="white", edgecolor="black", linewidth=0.8,
+        width=0.6, hatch=[HATCHES[i % len(HATCHES)] for i in range(len(_d_labels))])
+ax1.set_ylabel("Early-Turn SSA (mean)", fontsize=9)
+ax1.set_title("Early-Turn SSA by Strategy (DialoGPT-small, Turns 3-10)", fontsize=11)
+ax1.set_xticks(list(xd))
+ax1.set_xticklabels(_d_labels, rotation=20, ha="right", fontsize=9)
+ax1.grid(axis="y", linestyle="--", alpha=0.4)
+ax1.spines[["top", "right"]].set_visible(False)
+ax2d = ax1.twinx()
+ax2d.plot(xd, _early_n, "k--o", linewidth=1.2, markersize=4, label="Sample count")
+ax2d.set_ylabel("Sample Count", fontsize=9)
+ax2d.legend(fontsize=8, loc="upper right")
+fig.tight_layout()
+fig.savefig(f"{BASE}/FIG_degradation_bw.png", dpi=150, bbox_inches="tight")
+plt.close()
+print("Saved FIG_degradation_bw.png")
+
+print("All figures generated.")
