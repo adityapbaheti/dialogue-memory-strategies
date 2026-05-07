@@ -201,3 +201,63 @@ ax2 = axes[1]
 strat_names_q = ["Sliding Window", "Summarization", "Full History",
                  "Entity Memory", "Keyword Memory", "Adaptive Router"]
 p90_p10_q = [0.3661, 0.3661, 0.3278, 0.3726, 0.4252, 0.3682]
+means_q   = [0.1776, 0.1723, 0.1549, 0.1786, 0.1971, 0.2106]
+
+for i, (lbl, m, u) in enumerate(zip(strat_names_q, means_q, p90_p10_q)):
+    ax2.scatter(u, m, s=80, marker=MARKERS[i], color="black", zorder=5)
+    off_y = 0.004 if lbl not in ("Full History", "Summarization") else -0.008
+    ax2.text(u + 0.005, m + off_y, lbl, fontsize=8, va="center")
+
+ax2.annotate("Best: high SSA,\nlow unreliability",
+             xy=(0.3682, 0.2106), xytext=(0.336, 0.205),
+             arrowprops=dict(arrowstyle="->", color="black", lw=1.2),
+             fontsize=8, fontweight="bold", ha="center")
+
+ax2.set_xlabel("Unreliability (P90 - P10)", fontsize=9)
+ax2.set_ylabel("SSA (mean)", fontsize=9)
+ax2.set_title("Qwen2.5: Mean SSA vs Unreliability\n(upper-left is best)", fontsize=10)
+ax2.grid(alpha=0.3, linestyle="--")
+ax2.spines[["top", "right"]].set_visible(False)
+
+plt.tight_layout()
+plt.savefig(f"{BASE}/FIG_reliability_analysis.png", dpi=150, bbox_inches="tight")
+plt.close()
+print("Saved FIG_reliability_analysis.png")
+
+# ── Also regenerate B&W DialoGPT figures cleanly ─────────────────────────────
+import json as _json
+
+with open(f"{BASE}/maximum_test_results.json") as f:
+    _r = _json.load(f)
+
+# Window size
+_ws = _r["window_size_test"]["results"]
+_sizes = sorted(int(k.split("_")[1]) for k in _ws)
+_means = [_ws[f"window_{s}"]["ssa"]     for s in _sizes]
+_stds  = [_ws[f"window_{s}"]["std_ssa"] for s in _sizes]
+
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.errorbar(_sizes, _means, yerr=_stds, fmt="-o", color="black",
+            ecolor="black", capsize=4, linewidth=1.6, markersize=5)
+ax.set_xlabel("Context Window Size (turns)", fontsize=10)
+ax.set_ylabel("SSA (mean)", fontsize=10)
+ax.set_title("SSA by Context Window Size (DialoGPT-small)", fontsize=11)
+ax.grid(True, linestyle="--", alpha=0.4)
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+fig.savefig(f"{BASE}/FIG_window_size_bw.png", dpi=150, bbox_inches="tight")
+plt.close()
+print("Saved FIG_window_size_bw.png")
+
+# Strategy comparison
+_sc = _r["strategy_comparison"]["results"]
+_order = sorted(_sc, key=lambda s: _sc[s]["ssa"], reverse=True)
+_s_labels = [s.replace("_", " ").title() for s in _order]
+_s_means  = [_sc[s]["ssa"]     for s in _order]
+_s_stds   = [_sc[s]["std_ssa"] for s in _order]
+
+fig, ax = plt.subplots(figsize=(7, 4))
+y = np.arange(len(_s_labels))
+ax.barh(y, _s_means, xerr=_s_stds, color="white", edgecolor="black",
+        linewidth=0.8, capsize=3, height=0.55,
+        hatch=[HATCHES[i % len(HATCHES)] for i in range(len(_s_labels))])
