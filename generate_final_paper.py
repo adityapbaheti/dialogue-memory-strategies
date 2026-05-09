@@ -190,3 +190,103 @@ story.append(P(
     "Radford et al. [4] showed that a Transformer trained on a large text "
     "corpus (called GPT-2) could hold basic conversations without any "
     "task-specific training."))
+story.append(P(
+    "Zhang et al. [5] built on GPT-2 by fine-tuning it on 147 million Reddit "
+    "conversations, creating DialoGPT. This is the primary model I used in "
+    "this study. I chose DialoGPT-small specifically because: (1) it was "
+    "trained on conversation data, so differences in memory strategy show "
+    "up as differences in dialogue quality rather than basic language ability; "
+    "(2) at 117 million parameters, it runs on a laptop, making it feasible "
+    "to complete 1,629 evaluations; and (3) it has no built-in instruction "
+    "following, which makes it a clean baseline for testing how much memory "
+    "management alone can improve performance."))
+story.append(P(
+    "Adiwardana et al. [6] found that even much larger models still struggle "
+    "with multi-turn consistency -- scoring well on individual responses but "
+    "losing coherence over longer conversations. This confirmed that memory "
+    "management is a real problem, not one that simply gets solved by making "
+    "models bigger."))
+
+story.append(H("2.2 Memory and Context Augmentation Techniques", 2))
+story.append(P(
+    "Researchers have proposed several ways to give AI systems better memory. "
+    "Weston, Chopra, and Bordes [7] introduced Memory Networks, which gave "
+    "the model a separate, readable memory bank of facts it could look up "
+    "during a conversation. This was the first paper to treat memory as a "
+    "distinct, manageable component of an AI system."))
+story.append(P(
+    "Shuster et al. [8] built BlenderBot 3, which tracks named entities "
+    "(people, places, organizations) extracted from the conversation and "
+    "passes them to the model as structured context. This is the direct "
+    "basis for the entity memory strategy I implemented in this study. "
+    "Lewis et al. [9] proposed retrieval-augmented generation (RAG), where "
+    "the model searches an external document collection and adds relevant "
+    "passages to its context. I adapted this idea into a keyword memory "
+    "strategy that selects the most topically relevant phrases from the "
+    "conversation history using TF-IDF (a standard measure of word importance "
+    "that weighs how often a word appears versus how common it is across all "
+    "documents [9])."))
+story.append(P(
+    "Wang, Zhou, and Zhao [10] showed that recursively summarizing older "
+    "turns lets a model handle much longer conversations without losing key "
+    "information. Their experiments found that summarization-based memory "
+    "reduced context length by an average of 60% while maintaining accuracy "
+    "on long-dialogue tasks. This is the basis for the summarization strategy "
+    "I implemented."))
+
+story.append(H("2.3 Evaluation Metrics for Dialogue", 2))
+story.append(P(
+    "The most common way to evaluate AI-generated text is to count word "
+    "overlap with a reference answer. BLEU [11], originally designed for "
+    "machine translation, counts how many short word sequences in the AI's "
+    "response also appear in the reference. ROUGE [12] does something similar "
+    "but focuses on recall -- how many reference words the AI managed to "
+    "include. Both are fast to compute and easy to compare across papers."))
+story.append(P(
+    "However, Liu et al. [13] tested these metrics on 375 human-rated "
+    "dialogue responses and found that BLEU and ROUGE had near-zero "
+    "correlation with human quality judgements in open-ended conversations. "
+    "The problem is that a conversation can have many valid responses that "
+    "use completely different words. Because of this finding, I used Semantic "
+    "Similarity to Answer (SSA) as my primary metric. SSA is computed using "
+    "Sentence-BERT [14], a model that converts sentences into numerical "
+    "vectors (lists of numbers that capture meaning), then measures the "
+    "cosine similarity between those vectors. Two sentences that mean the "
+    "same thing score close to 1.0; two unrelated sentences score close to "
+    "0.0. I still report BLEU and ROUGE for comparability with prior work, "
+    "but I interpret rankings based on SSA."))
+story.append(P(
+    "No prior paper has directly compared memory management strategies "
+    "across both a dialogue-native model and an instruction-tuned model on "
+    "the same dataset and evaluation protocol. That comparison is what this "
+    "study contributes."))
+story.append(SP(0.05))
+
+# =============================================================================
+# 3. RESEARCH FOCUS
+# =============================================================================
+story.append(H("3. Research Focus"))
+
+story.append(H("3.1 Research Questions", 2))
+story.append(P(
+    "I organized this study around four concrete questions. For each one, "
+    "I state the question, explain why I thought it was worth asking, and "
+    "record the prediction I made before running the experiments."))
+
+story.append(P(
+    "<b>RQ1: Which memory strategy produces the highest semantic similarity "
+    "score on DialoGPT-small?</b>",
+    bullet_s))
+story.append(P(
+    "Why I asked it: DialoGPT-small has no mechanism for prioritizing which "
+    "past turns are most relevant. I expected that giving it a structured, "
+    "compressed version of history -- rather than raw recent turns -- would "
+    "help it produce more on-topic responses. My prediction: summarization "
+    "or entity memory would outperform the sliding-window baseline by at "
+    "least 5%.",
+    bullet_s))
+
+story.append(P(
+    "<b>RQ2: What context window size (from 3 to 15 turns) produces the "
+    "best performance on DialoGPT-small?</b>",
+    bullet_s))
