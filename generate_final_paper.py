@@ -102,3 +102,91 @@ story += [
     HR(), SP(0.05),
 ]
 
+# =============================================================================
+# ABSTRACT
+# =============================================================================
+story.append(P("Abstract", absh_s))
+story.append(P(
+    "When an AI assistant has a long conversation with a user, it needs to "
+    "decide which parts of the past conversation to include when generating "
+    "its next response. This decision is called a memory management strategy. "
+    "I ran 1,629 test evaluations on DialoGPT-small (117 million parameters [5]) "
+    "using the BlendedSkillTalk dataset [19] to compare five memory strategies. "
+    "Summarization scored highest, with a mean Semantic Similarity to Answer "
+    "(SSA) of 0.1096 -- a 6.15% improvement over the baseline. A context window "
+    "of 5 turns was optimal, scoring SSA 0.1115, which is 13.0% higher than the "
+    "worst-performing window size (10 turns). I then designed a sixth strategy "
+    "called an adaptive router that selects the best memory approach at each turn "
+    "based on measurable properties of the conversation. On Qwen2.5-0.5B-Instruct "
+    "(69 evaluations per strategy), the router achieved SSA 0.2106, an 18.6% "
+    "gain over the baseline (0.1776). The most important finding of this study "
+    "is that strategy rankings reversed completely between the two models: "
+    "summarization dropped from rank 1 on DialoGPT-small to rank 5 on Qwen2.5. "
+    "This tells us that the best memory strategy is not universal -- it depends "
+    "on the type of model being used.",
+    abs_s))
+story.append(HR())
+story.append(SP(0.05))
+
+# =============================================================================
+# 1. INTRODUCTION
+# =============================================================================
+story.append(H("1. Introduction"))
+story.append(P(
+    "Imagine you are using an AI tutor to help you study for a biology exam. "
+    "You start by asking what photosynthesis is, then spend the next ten "
+    "messages going through specific questions. On your eleventh message, you "
+    "ask a follow-up that only makes sense if the AI still remembers you said "
+    "you were studying for an exam. Does it? That depends entirely on how the "
+    "AI manages its memory of your conversation."))
+story.append(P(
+    "Most AI language models do not have unlimited memory. They can only look "
+    "at a fixed amount of text at one time -- this is called their context "
+    "window. When a conversation grows longer than that window, the model has "
+    "to leave something out. The question I investigated is: which information "
+    "should it keep, and how should it organize what it keeps?"))
+story.append(P(
+    "I was drawn to this question because of a 2025 paper by Laban, Xiong, "
+    "and Xiong [1], which found that when the exact same tasks were split into "
+    "multi-turn conversations instead of single questions, AI performance "
+    "dropped by an average of 39%. That is a large drop for something that "
+    "should not matter -- the task itself has not changed, only how it is "
+    "presented. I wanted to know whether a smarter memory strategy could "
+    "recover that lost performance."))
+story.append(P(
+    "I chose to study this at the level of context construction -- changing "
+    "what text the model receives as input -- rather than retraining the model "
+    "itself. This is a practical approach: it costs nothing extra in compute, "
+    "it does not touch the model weights, and it can be applied to any existing "
+    "model."))
+story.append(P(
+    "This paper makes four contributions. First, it provides a controlled "
+    "comparison of five memory strategies across 1,629 evaluations on "
+    "DialoGPT-small, with full hyperparameter documentation. Second, it "
+    "identifies window size 5 as the optimal context length for this model "
+    "class, with a quantified non-monotonic performance curve. Third, it "
+    "introduces and evaluates an adaptive router that dynamically selects "
+    "memory strategies with no added compute cost (execution time: 63.2 "
+    "seconds, identical to the simplest baseline). Fourth, it provides the "
+    "first direct evidence that strategy rankings do not transfer between "
+    "a dialogue-native model (DialoGPT-small) and an instruction-tuned model "
+    "(Qwen2.5-0.5B-Instruct)."))
+story.append(SP(0.05))
+
+# =============================================================================
+# 2. RELATED WORK
+# =============================================================================
+story.append(H("2. Related Work"))
+
+story.append(H("2.1 How Dialogue Models Learned to Talk", 2))
+story.append(P(
+    "Early AI conversation systems worked by learning to map an input sentence "
+    "to an output sentence, one at a time, using a design called "
+    "sequence-to-sequence learning [2]. These models had no memory of the "
+    "conversation beyond whatever was fed to them. The next major advance came "
+    "from the Transformer architecture [3], which processes entire sentences "
+    "at once using a mechanism called attention, allowing it to capture "
+    "relationships between words regardless of how far apart they are. "
+    "Radford et al. [4] showed that a Transformer trained on a large text "
+    "corpus (called GPT-2) could hold basic conversations without any "
+    "task-specific training."))
