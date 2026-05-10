@@ -290,3 +290,91 @@ story.append(P(
     "<b>RQ2: What context window size (from 3 to 15 turns) produces the "
     "best performance on DialoGPT-small?</b>",
     bullet_s))
+story.append(P(
+    "Why I asked it: window size is a hyperparameter that every real "
+    "deployment must choose, but there is almost no published guidance for "
+    "small conversational models. I expected a non-monotonic curve: too few "
+    "turns would miss important context, and too many would flood the model "
+    "with irrelevant old text. My prediction: the optimal window would be "
+    "between 5 and 8 turns.",
+    bullet_s))
+
+story.append(P(
+    "<b>RQ3: Does a dynamically adaptive router outperform all fixed "
+    "strategies on Qwen2.5-0.5B-Instruct?</b>",
+    bullet_s))
+story.append(P(
+    "Why I asked it: after observing from the DialoGPT-small results that "
+    "entity memory dominated early in conversations while summarization did "
+    "better overall, I suspected that no fixed strategy stays optimal "
+    "throughout a whole conversation. An adaptive system should be able to "
+    "match or beat any fixed strategy by switching between them. My "
+    "prediction: the adaptive router would achieve the highest mean SSA.",
+    bullet_s))
+
+story.append(P(
+    "<b>RQ4: Do strategy rankings transfer from DialoGPT-small to "
+    "Qwen2.5-0.5B-Instruct?</b>",
+    bullet_s))
+story.append(P(
+    "Why I asked it: DialoGPT-small and Qwen2.5-0.5B-Instruct were trained "
+    "very differently. DialoGPT-small was trained only to continue "
+    "conversations. Qwen2.5-0.5B-Instruct was also trained to follow "
+    "instructions -- a process called instruction fine-tuning -- which "
+    "teaches the model to focus on what is being asked and ignore "
+    "irrelevant context. I suspected this difference would change which "
+    "memory strategies help vs. hurt. My prediction: at least two strategies "
+    "would change rank by more than two positions.",
+    bullet_s))
+story.append(SP(0.05))
+
+# =============================================================================
+# 4. METHODOLOGY
+# =============================================================================
+story.append(H("4. Methodology"))
+
+story.append(H("4.1 Dataset", 2))
+story.append(P(
+    "I used BlendedSkillTalk (BST) [19], a dataset of 4,819 human-written "
+    "conversations collected by Smith et al. at Facebook AI Research. BST "
+    "conversations are designed to blend three distinct dialogue skills -- "
+    "knowledge sharing, emotional support, and personality -- within a single "
+    "conversation. I chose BST for three reasons: (1) the topic shifts "
+    "naturally within each conversation, which is exactly the condition that "
+    "stresses a model's memory; (2) conversations are long enough (median 12 "
+    "turns) to test different window sizes; and (3) the dataset is publicly "
+    "available on HuggingFace, making my results reproducible."))
+story.append(P(
+    "I filtered out turns shorter than five words, because very short turns "
+    "tend to produce near-zero or near-one SSA scores that distort averages "
+    "without conveying useful information about memory quality. After "
+    "filtering, I allocated 284 conversations to the DialoGPT-small "
+    "experiments (Tracks A, B, C) and a separate 12 conversations to the "
+    "Qwen2.5 experiment (Track D), with no overlap between them."))
+
+story.append(H("4.2 Models and Hardware", 2))
+story.append(P(
+    "<b>DialoGPT-small (117M parameters) [5].</b> I loaded this model from "
+    "the HuggingFace transformers library. I set temperature=0.7, top-p=0.9, "
+    "and max-new-tokens=30. Temperature controls how random the model's "
+    "word choices are: at 0.0 it always picks the most probable word; at 1.0 "
+    "it samples more freely. I chose 0.7 as a middle value that keeps "
+    "responses coherent without making them repetitively predictable. Top-p "
+    "restricts sampling to the smallest set of words whose combined "
+    "probability reaches 90%, which further prevents nonsensical outputs. "
+    "I capped new tokens at 30 because DialoGPT-small is known to produce "
+    "repetitive outputs on longer sequences [5]. I used seed=42 to ensure "
+    "all experiments are reproducible. The model ran on Apple Silicon MPS "
+    "(Metal Performance Shaders) on a MacBook Pro."))
+story.append(P(
+    "<b>Qwen2.5-0.5B-Instruct.</b> This model, released by Alibaba Cloud "
+    "in 2024, was trained with instruction fine-tuning on top of its base "
+    "language model pretraining. Instruction fine-tuning teaches the model "
+    "to respond to explicit requests rather than just continue text. I "
+    "included this model to test whether the DialoGPT-small findings "
+    "generalize. It ran on the same Apple MPS hardware with the same seed. "
+    "I used the official chat template provided by the model's tokenizer, "
+    "which formats the conversation as system, user, and assistant turns. "
+    "No template is available for DialoGPT-small, so for that model I "
+    "appended the context directly to the input string."))
+
