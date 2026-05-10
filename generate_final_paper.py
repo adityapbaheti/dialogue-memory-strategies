@@ -378,3 +378,95 @@ story.append(P(
     "No template is available for DialoGPT-small, so for that model I "
     "appended the context directly to the input string."))
 
+story.append(H("4.3 Evaluation Tools", 2))
+story.append(P(
+    "For SSA, I used the all-MiniLM-L6-v2 sentence embedding model [14] "
+    "from the sentence-transformers library. I computed the cosine similarity "
+    "between the model's generated response and the reference answer from "
+    "BlendedSkillTalk. For BLEU, I used sacreBLEU [11] with default settings. "
+    "For ROUGE, I used the rouge-score library computing ROUGE-1 and ROUGE-L "
+    "[12]. All three metrics are averaged over all evaluated turns."))
+
+story.append(H("4.4 Memory Strategies", 2))
+story.append(P(
+    "I implemented six memory strategies. Each strategy decides what text to "
+    "give the model as its 'memory' of the conversation so far. The model "
+    "itself is identical across all strategies -- only the input changes."))
+story.append(SP(0.05))
+
+t_strat = tbl(
+    ["Strategy", "What the model receives as context", "Basis"],
+    [
+        ["Sliding Window (baseline)", "The last k raw turns, word for word. "
+         "This is how most deployed chatbots work.",
+         "Standard chatbot practice [1]"],
+        ["Summarization", "A DistilBART [sshleifer/distilbart-cnn-6-6] "
+         "compressed summary of older turns, plus the last k raw turns.",
+         "Wang et al. 2023 [10]"],
+        ["Full-History Truncation", "All turns concatenated and truncated "
+         "to 400 tokens from the oldest end if too long.",
+         "Lewis et al. 2020 [9]"],
+        ["Entity Memory", "Up to 12 named entities (people, places, "
+         "organizations) extracted by spaCy from all past turns, plus "
+         "the last k raw turns.",
+         "Shuster et al. 2022 [8]"],
+        ["Keyword Memory", "The top-20 TF-IDF keywords from all past turns, "
+         "plus the last k raw turns.",
+         "Lightweight proxy for topic-focused retrieval"],
+        ["Adaptive Router", "At each turn, scores all five strategies using "
+         "four signals (turn count, vocabulary diversity, entity density, "
+         "conversation position). Blends the top-two scoring strategies' "
+         "contexts in a single pass. No training required.",
+         "This study (Track D only)"],
+    ],
+    widths=[1.4*inch, 2.85*inch, 1.95*inch]
+)
+story.append(t_strat)
+story.append(P("Table 1: Memory strategies, context construction, and theoretical basis.", caption_s))
+
+story.append(H("4.5 Adaptive Router Design", 2))
+story.append(P(
+    "I designed the adaptive router after observing from Track C that entity "
+    "memory scored best early in conversations while summarization performed "
+    "better overall. This told me that the optimal strategy is not constant "
+    "throughout a conversation. The router works as follows at each turn:"))
+story.append(P(
+    "1. It computes four features of the current conversation state: "
+    "(a) turn count, which rises monotonically; "
+    "(b) type-token ratio (unique words divided by total words), which "
+    "measures vocabulary diversity; "
+    "(c) entity density (named entities per word); and "
+    "(d) conversation stage (early: turns 1-5, middle: 6-15, late: 16+).",
+    bullet_s))
+story.append(P(
+    "2. It scores each strategy using a lookup table I built from the "
+    "Track C degradation data. For example, entity memory receives a "
+    "high score in early turns; summarization receives a high score when "
+    "vocabulary diversity is low (repetitive topics).",
+    bullet_s))
+story.append(P(
+    "3. It selects the top two strategies by score and concatenates their "
+    "contexts, removing duplicate sentences. The final context is assembled "
+    "in a single pass with no model inference, which is why the router runs "
+    "in 63.2 seconds -- identical to the simplest baseline (also 63.2 seconds, "
+    "as measured in all_results.json). Summarization, by comparison, takes "
+    "100.3 seconds because of the DistilBART inference call.",
+    bullet_s))
+
+story.append(H("4.6 Experimental Tracks", 2))
+story.append(SP(0.05))
+
+t_tracks = tbl(
+    ["Track", "Model", "Conversations", "Evaluations", "Goal"],
+    [
+        ["A: Window Sweep",      "DialoGPT-small",        "80",  "634",
+         "Find optimal window size across k = 3, 5, 7, 10, 15"],
+        ["B: Strategy Compare",  "DialoGPT-small",        "100", "663",
+         "Five-way head-to-head at the optimal window (k=5)"],
+        ["C: Degradation",       "DialoGPT-small",        "50",  "332",
+         "SSA by conversation stage: early (turns 3-10)"],
+        ["D: Router on Qwen2.5", "Qwen2.5-0.5B-Instruct", "12",  "414",
+         "Six strategies including adaptive router (69 evaluations each)"],
+    ],
+    widths=[1.1*inch, 1.45*inch, 0.85*inch, 0.8*inch, 2.0*inch]
+)
