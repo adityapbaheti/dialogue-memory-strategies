@@ -470,3 +470,97 @@ t_tracks = tbl(
     ],
     widths=[1.1*inch, 1.45*inch, 0.85*inch, 0.8*inch, 2.0*inch]
 )
+story.append(t_tracks)
+story.append(P(
+    "Table 2: Experimental tracks. All tracks used BlendedSkillTalk, seed=42, "
+    "and Apple MPS hardware.",
+    caption_s))
+story.append(SP(0.05))
+
+# =============================================================================
+# 5. RESULTS
+# =============================================================================
+story.append(H("5. Results"))
+story.append(P(
+    "I present results for each experimental track. All SSA values are "
+    "arithmetic means over the stated number of turn evaluations. "
+    "BLEU and ROUGE are included for reference but are not the basis for "
+    "ranking decisions (see Section 2.3 for why)."))
+
+story.append(H("5.1 Track A: Context Window Size (634 evaluations)", 2))
+story.append(P(
+    "I tested five window sizes (3, 5, 7, 10, 15) on DialoGPT-small using "
+    "80 conversations and 634 total turn evaluations. Window size 5 produced "
+    "the highest mean SSA (0.1115), outperforming window 10 -- the worst "
+    "performer -- by 13.0% relative, and outperforming window 3 by 9.7% "
+    "relative. The performance curve is non-monotonic: quality peaks at "
+    "window 5 and declines in both directions (Table 3, Figure 1). This "
+    "finding directly answered RQ2 and confirmed my prediction that the "
+    "optimal window falls in the 5-8 range."))
+story.append(SP(0.05))
+
+t_win = tbl(
+    ["Rank", "Window", "SSA Mean", "SSA Std", "n", "vs. Window 10"],
+    [
+        ["1", "5",  "0.1115", "0.0842", "112", "+13.0%"],
+        ["2", "7",  "0.1063", "0.0652", "124", "+7.7%"],
+        ["3", "15", "0.1018", "0.0680", "115", "+3.1%"],
+        ["4", "3",  "0.1016", "0.0722", "163", "+2.9%"],
+        ["5", "10", "0.0987", "0.0594", "120", "baseline"],
+    ],
+    widths=[0.5*inch, 0.7*inch, 1.3*inch, 1.3*inch, 0.6*inch, 1.8*inch]
+)
+story.append(t_win)
+story.append(P(
+    "Table 3: Window-size results on DialoGPT-small, ranked by SSA mean. "
+    "Standard deviation measures response-level variation within each window size. "
+    "Window 10 is used as the comparison baseline in the rightmost column.",
+    caption_s))
+story.append(SP(0.08))
+story.append(img("FIG_window_size_bw.png"))
+story.append(P(
+    "Figure 1. Mean SSA by context window size (DialoGPT-small, 634 evaluations). "
+    "Error bars show plus or minus one standard deviation. The curve is "
+    "non-monotonic: performance peaks at window 5 and decreases at both "
+    "smaller and larger sizes.",
+    caption_s))
+
+story.append(H("5.2 Track B: Strategy Comparison (663 evaluations)", 2))
+story.append(P(
+    "I ran all five strategies at window size 5 on 100 conversations (663 "
+    "total evaluations). Summarization ranked first with a mean SSA of "
+    "0.1096, a 6.15% relative improvement over the sliding-window baseline "
+    "(SSA 0.1032). Entity memory ranked second (SSA 0.1058) and also had "
+    "the smallest standard deviation (0.0593), meaning its responses were "
+    "more consistent turn-to-turn than any other strategy. Full-history "
+    "truncation, keyword memory, and the sliding-window baseline were all "
+    "within 0.0008 of each other, a range well within statistical noise "
+    "given the overlapping confidence intervals in Table 4."))
+story.append(SP(0.05))
+
+t_strat1 = tbl(
+    ["Rank", "Strategy", "SSA", "Std", "95% CI", "BLEU", "ROUGE", "n"],
+    [
+        ["1", "Summarization",  "0.1096", "0.0789", "[0.097, 0.122]", "0.0020", "0.0076", "149"],
+        ["2", "Entity Memory",  "0.1058", "0.0593", "[0.095, 0.116]", "0.0035", "0.0083", "124"],
+        ["3", "Full History",   "0.1040", "0.0750", "[0.091, 0.117]", "0.0037", "0.0149", "133"],
+        ["4", "Keyword Memory", "0.1033", "0.0658", "[0.091, 0.115]", "0.0014", "0.0050", "117"],
+        ["5", "Sliding Window", "0.1032", "0.0738", "[0.091, 0.116]", "0.0051", "0.0144", "140"],
+    ],
+    widths=[0.42*inch, 1.22*inch, 0.72*inch, 0.62*inch, 1.0*inch,
+            0.65*inch, 0.65*inch, 0.5*inch]
+)
+story.append(t_strat1)
+story.append(P(
+    "Table 4: Strategy comparison on DialoGPT-small (window=5). "
+    "95% CI = mean +/- 1.96 x (std / sqrt(n)). "
+    "Strategies 3-5 have overlapping CIs and cannot be confidently separated.",
+    caption_s))
+story.append(SP(0.08))
+story.append(img("FIG_strategy_bw.png"))
+story.append(P(
+    "Figure 2. Mean SSA by strategy (DialoGPT-small, 663 evaluations, window=5). "
+    "Error bars show plus or minus one standard deviation. "
+    "Summarization leads; entity memory is second with the tightest spread.",
+    caption_s))
+
