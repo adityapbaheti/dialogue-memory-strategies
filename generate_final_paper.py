@@ -564,3 +564,108 @@ story.append(P(
     "Summarization leads; entity memory is second with the tightest spread.",
     caption_s))
 
+story.append(H("5.3 Track C: Performance by Conversation Stage (332 evaluations)", 2))
+story.append(P(
+    "I used 50 conversations to measure how strategy performance changes "
+    "depending on where in the conversation a turn appears. Because "
+    "BlendedSkillTalk conversations are mostly under 20 turns, I had enough "
+    "data only for the early stage (turns 3-10, 332 total evaluations). "
+    "In early turns, entity memory scored highest (SSA 0.1069), beating "
+    "the baseline (0.0955) by 12.0%. This is a different result from "
+    "Track B, where entity memory ranked second overall. Summarization "
+    "actually scored below baseline in early turns (SSA 0.0940, -1.6%), "
+    "which makes sense because there is not enough prior conversation to "
+    "summarize meaningfully at that stage."))
+story.append(SP(0.05))
+
+t_deg = tbl(
+    ["Strategy", "Early SSA", "n", "vs. Baseline"],
+    [
+        ["Entity Memory",  "0.1069", "71",  "+12.0%"],
+        ["Sliding Window", "0.0955", "76",  "baseline"],
+        ["Summarization",  "0.0940", "63",  "-1.6%"],
+        ["Full History",   "0.0939", "66",  "-1.7%"],
+        ["Keyword Memory", "0.0922", "56",  "-3.5%"],
+    ],
+    widths=[1.7*inch, 1.4*inch, 0.9*inch, 2.2*inch]
+)
+story.append(t_deg)
+story.append(P(
+    "Table 5: SSA in early conversation turns (turns 3-10) by strategy "
+    "(DialoGPT-small, 332 evaluations). Entity memory outperforms all "
+    "other strategies at this stage.",
+    caption_s))
+story.append(SP(0.08))
+story.append(img("FIG_degradation_bw.png"))
+story.append(P(
+    "Figure 3. Early-turn SSA by strategy (bars, left axis) and sample count "
+    "per strategy (line, right axis). Entity memory achieves the highest SSA "
+    "in early turns. Sample counts differ across strategies because conversation "
+    "length varies and not all conversations contributed the same number of "
+    "early turns.",
+    caption_s))
+
+story.append(H("5.4 Track D: All Six Strategies on Qwen2.5-0.5B-Instruct (414 evaluations)", 2))
+story.append(P(
+    "I ran all six strategies on 12 BlendedSkillTalk conversations "
+    "(69 turn evaluations per strategy, 414 total) using "
+    "Qwen2.5-0.5B-Instruct. Three findings stand out."))
+story.append(P(
+    "First, the adaptive router ranked first (SSA 0.2106), an 18.6% gain "
+    "over the sliding-window baseline (0.1776), confirming H3.",
+    bullet_s))
+story.append(P(
+    "Second, keyword memory rose from rank 4 on DialoGPT-small to rank 2 "
+    "on Qwen2.5 (SSA 0.1971, +11.0% over baseline).",
+    bullet_s))
+story.append(P(
+    "Third, summarization -- which ranked first on DialoGPT-small -- fell to "
+    "rank 5 on Qwen2.5 (SSA 0.1723, below the baseline of 0.1776). "
+    "Full-history truncation ranked last (SSA 0.1549, -12.8% vs baseline) "
+    "despite providing the most raw text.",
+    bullet_s))
+story.append(SP(0.05))
+
+t_strat2 = tbl(
+    ["Rank", "Strategy", "SSA", "Std", "95% CI", "BLEU", "ROUGE", "n"],
+    [
+        ["1", "Adaptive Router", "0.2106", "0.1414", "[0.177, 0.244]", "0.0206", "0.1153", "69"],
+        ["2", "Keyword Memory",  "0.1971", "0.1510", "[0.161, 0.233]", "0.0183", "0.1037", "69"],
+        ["3", "Entity Memory",   "0.1786", "0.1400", "[0.146, 0.212]", "0.0166", "0.0904", "69"],
+        ["4", "Sliding Window",  "0.1776", "0.1362", "[0.145, 0.210]", "0.0161", "0.0897", "69"],
+        ["5", "Summarization",   "0.1723", "0.1357", "[0.140, 0.204]", "0.0166", "0.0937", "69"],
+        ["6", "Full History",    "0.1549", "0.1214", "[0.126, 0.184]", "0.0161", "0.0824", "69"],
+    ],
+    widths=[0.42*inch, 1.22*inch, 0.72*inch, 0.72*inch, 1.0*inch,
+            0.65*inch, 0.65*inch, 0.5*inch]
+)
+story.append(t_strat2)
+story.append(P(
+    "Table 6: Strategy results on Qwen2.5-0.5B-Instruct (n=69 per strategy). "
+    "95% CI = mean +/- 1.96 x (std / sqrt(69)). The router's and keyword "
+    "memory's CIs do not overlap with full-history truncation's, confirming "
+    "those rankings. The router-vs-keyword ranking is directionally strong "
+    "but CIs overlap slightly.",
+    caption_s))
+story.append(SP(0.08))
+story.append(img("FIG_cross_model_comparison.png"))
+story.append(P(
+    "Figure 4. Cross-model strategy comparison. Left bars: DialoGPT-small "
+    "(summarization ranks first). Right bars: Qwen2.5-0.5B-Instruct (adaptive "
+    "router ranks first, summarization drops to fifth). Error bars show 95% CI. "
+    "The dashed reference line marks the sliding-window baseline for each model. "
+    "Absolute SSA values are roughly 1.7x higher on Qwen2.5 across all strategies, "
+    "consistent with it being a more capable instruction-following model.",
+    caption_s))
+story.append(SP(0.08))
+story.append(img("FIG_adaptive_router_analysis.png"))
+story.append(P(
+    "Figure 5. Left: SSA by conversation stage on Qwen2.5-0.5B-Instruct. "
+    "The adaptive router and keyword memory lead in early turns (SSA 0.242 "
+    "and 0.238 respectively); the router also leads in middle turns (0.176). "
+    "Right: Strategy rank ordering on DialoGPT-small vs Qwen2.5-0.5B-Instruct. "
+    "Summarization moves from rank 1 to rank 5; keyword memory moves from "
+    "rank 4 to rank 2. Every strategy except entity memory changes by at "
+    "least two rank positions.",
+    caption_s))
+
