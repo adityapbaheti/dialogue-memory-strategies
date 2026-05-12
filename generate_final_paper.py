@@ -669,3 +669,94 @@ story.append(P(
     "least two rank positions.",
     caption_s))
 
+story.append(H("5.5 Reliability Across Strategies", 2))
+story.append(P(
+    "A strategy that averages a high score but varies wildly between turns "
+    "is less useful in practice than one that performs consistently. I "
+    "measured this using the spread between best and worst outcomes. For "
+    "DialoGPT-small, I estimated this as 2.56 times the standard deviation "
+    "(a standard approximation for the P90-P10 gap assuming a normal "
+    "distribution). For Qwen2.5, I computed it directly from the 69 "
+    "evaluations. Lower values mean the strategy is more consistent."))
+story.append(SP(0.05))
+
+t_rel = tbl(
+    ["Strategy", "DialoGPT SSA", "DialoGPT Spread", "Qwen2.5 SSA", "Qwen2.5 Spread"],
+    [
+        ["Adaptive Router", "n/a",    "n/a",   "0.2106", "0.368"],
+        ["Keyword Memory",  "0.1033", "0.168", "0.1971", "0.425"],
+        ["Entity Memory",   "0.1058", "0.152", "0.1786", "0.373"],
+        ["Sliding Window",  "0.1032", "0.189", "0.1776", "0.366"],
+        ["Summarization",   "0.1096", "0.202", "0.1723", "0.366"],
+        ["Full History",    "0.1040", "0.192", "0.1549", "0.328"],
+    ],
+    widths=[1.4*inch, 1.05*inch, 1.25*inch, 1.05*inch, 1.45*inch]
+)
+story.append(t_rel)
+story.append(P(
+    "Table 7: Reliability comparison. Spread = estimated P90-P10 SSA gap "
+    "(DialoGPT-small: 2.56 x std; Qwen2.5: computed directly from 69 observations). "
+    "Lower spread = more consistent. Following Laban et al. [1], I treat "
+    "consistency as equally important as mean score.",
+    caption_s))
+story.append(SP(0.08))
+story.append(img("FIG_reliability_analysis.png"))
+story.append(P(
+    "Figure 6. Left: Estimated unreliability (spread) by strategy on DialoGPT-small. "
+    "Entity memory is the most consistent (0.152); summarization is least consistent "
+    "(0.202) despite having the highest mean. Right: Mean SSA vs spread for "
+    "Qwen2.5-0.5B-Instruct. The upper-left corner is ideal (high score, low spread). "
+    "The adaptive router is the closest strategy to that ideal. Keyword memory has "
+    "higher spread (0.425) despite a similar mean, making it riskier in practice.",
+    caption_s))
+story.append(SP(0.05))
+
+# =============================================================================
+# 6. ANALYSIS
+# =============================================================================
+story.append(H("6. Analysis"))
+
+story.append(H("6.1 Why Window Size 5 Is the Optimum for DialoGPT-small", 2))
+story.append(P(
+    "The non-monotonic curve in Figure 1 -- peaking at window 5 and declining "
+    "in both directions -- is the clearest result in this study. Here is my "
+    "explanation for it."))
+story.append(P(
+    "At window size 3, the model sees only 3 previous turns. In a conversation "
+    "where someone mentions a topic on turn 2 and refers back to it on turn 6, "
+    "a window of 3 on turn 6 would not include turn 2 at all. The model has "
+    "lost that reference and generates a less relevant response."))
+story.append(P(
+    "At window size 10 or 15, the model receives turns that happened much "
+    "earlier in the conversation. By turn 12, turns 1 and 2 are likely about "
+    "a completely different sub-topic. Including them adds text that pulls "
+    "the model's attention away from the current thread of conversation, which "
+    "is a phenomenon studied in long-context attention research [16, 17]."))
+story.append(P(
+    "Window 5 strikes the balance: recent enough to stay relevant, wide enough "
+    "to capture references from a few turns back. The standard deviation at "
+    "window 5 (0.0842) is also the highest, which makes sense -- it is picking "
+    "up more varied conversational references rather than always generating "
+    "generic short responses."))
+
+story.append(H("6.2 Why Summarization Wins on DialoGPT-small but Falls on Qwen2.5", 2))
+story.append(P(
+    "This is the most important and surprising finding in the study, and it "
+    "directly answers RQ4. The answer comes down to how each model was trained."))
+story.append(P(
+    "DialoGPT-small was trained purely on raw Reddit conversation text [5]. "
+    "It has no mechanism for separating relevant from irrelevant history -- "
+    "it simply continues whatever text pattern it sees. When given a compressed "
+    "DistilBART summary of older turns, it benefits because the noise has been "
+    "removed for it. The summary is shorter, cleaner, and focuses on the most "
+    "important information. This is why summarization gained 6.15% over baseline."))
+story.append(P(
+    "Qwen2.5-0.5B-Instruct was trained with instruction fine-tuning. This "
+    "process specifically teaches the model to identify what is being asked "
+    "and to pay attention to the most relevant parts of its context while "
+    "ignoring the rest. It already does what the summarizer is trying to do -- "
+    "and it does it more accurately than a generic DistilBART model that was "
+    "trained on news articles, not conversations. When I add a summary on top, "
+    "I am replacing the model's nuanced context with a lossy compression that "
+    "drops details the model would have used correctly on its own. That is why "
+    "summarization scored below baseline (SSA 0.1723 vs 0.1776) on Qwen2.5."))
