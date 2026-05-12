@@ -859,3 +859,85 @@ story.append(P(
     "for applications where consistency matters more than peak performance. "
     "All of these gains came from changing nothing about the model itself -- "
     "only what text it received as input."))
+story.append(P(
+    "On Qwen2.5-0.5B-Instruct, across 414 evaluations, the adaptive router "
+    "I designed scored highest (SSA 0.2106, +18.6% over baseline) and ran "
+    "at the same speed as the simplest baseline (63.2 seconds). It also had "
+    "lower variance than keyword memory, the next-best strategy, making it "
+    "better on both dimensions at once."))
+story.append(P(
+    "The most important finding is the one I did not fully anticipate: "
+    "strategy rankings reversed almost completely between the two models. "
+    "Summarization went from rank 1 to rank 5. Keyword memory went from "
+    "rank 4 to rank 2. Full-history truncation, which keeps the most raw "
+    "text, ranked last on Qwen2.5 despite ranking middle on DialoGPT-small. "
+    "This tells us that the best memory strategy is not a universal truth -- "
+    "it depends on what kind of model you are working with. A strategy chosen "
+    "for a simple conversational model can actively hurt performance when "
+    "applied to a more capable instruction-tuned model."))
+story.append(P(
+    "For future work, the most valuable next step would be to expand the "
+    "Qwen2.5 experiment to at least 40 conversations to tighten the "
+    "confidence intervals. After that, a human evaluation study would "
+    "confirm whether the SSA improvements I measured correspond to responses "
+    "that real users would actually prefer."))
+story.append(SP(0.05))
+
+# =============================================================================
+# REFERENCES
+# =============================================================================
+story.append(H("References"))
+refs = [
+    '[1] P. Laban, W. Xiong, and C. Xiong, "LLMs Get Lost in Multi-Turn Conversation," '
+    '<i>arXiv:2505.06120</i>, 2025.',
+    '[2] I. Sutskever, O. Vinyals, and Q. V. Le, "Sequence to Sequence Learning with '
+    'Neural Networks," <i>NeurIPS</i>, 2014.',
+    '[3] A. Vaswani et al., "Attention Is All You Need," <i>NeurIPS</i>, 2017.',
+    '[4] A. Radford et al., "Language Models are Unsupervised Multitask Learners," '
+    '<i>OpenAI Blog</i>, 2019.',
+    '[5] Y. Zhang et al., "DialoGPT: Large-Scale Generative Pre-Training for '
+    'Conversational Response Generation," <i>ACL 2020</i>, arXiv:1911.00536.',
+    '[6] D. Adiwardana et al., "Towards a Human-Like Open-Domain Chatbot," '
+    '<i>arXiv:2001.09977</i>, 2020.',
+    '[7] J. Weston, S. Chopra, and A. Bordes, "Memory Networks," <i>ICLR</i>, 2015.',
+    '[8] A. Shuster et al., "BlenderBot 3: A Deployed Conversational Agent that '
+    'Continually Learns to Responsibly Engage," <i>arXiv:2208.03188</i>, 2022.',
+    '[9] P. Lewis et al., "Retrieval-Augmented Generation for Knowledge-Intensive '
+    'NLP Tasks," <i>NeurIPS</i>, 2020.',
+    '[10] Q. Wang, C. Zhou, and J. Zhao, "Recursively Summarizing Enables Long-Term '
+    'Dialogue Memory in LLMs," <i>Neurocomputing</i>, 2023.',
+    '[11] K. Papineni et al., "BLEU: A Method for Automatic Evaluation of Machine '
+    'Translation," <i>ACL</i>, 2002.',
+    '[12] C.-Y. Lin, "ROUGE: A Package for Automatic Evaluation of Summaries," '
+    '<i>ACL Workshop on Text Summarization</i>, 2004.',
+    '[13] C. Liu et al., "How Not to Evaluate Your Dialogue System: An Empirical '
+    'Study of Unsupervised Evaluation Metrics for Dialogue Response Generation," '
+    '<i>EMNLP</i>, 2016.',
+    '[14] N. Reimers and I. Gurevych, "Sentence-BERT: Sentence Embeddings using '
+    'Siamese BERT-Networks," <i>EMNLP</i>, 2019.',
+    '[15] Y. Sun et al., "Parrot: Enhancing Multi-Turn Instruction Following for '
+    'Large Language Models," <i>ACL</i>, 2024.',
+    '[16] I. Beltagy, M. E. Peters, and A. Cohan, "Longformer: The Long-Document '
+    'Transformer," <i>arXiv:2004.05150</i>, 2020.',
+    '[17] O. Press, N. Smith, and M. Lewis, "Train Short, Test Long: Attention with '
+    'Linear Biases Enables Input Length Extrapolation," <i>ICLR</i>, 2022.',
+    '[18] A. Gu and T. Dao, "Mamba: Linear-Time Sequence Modeling with Selective '
+    'State Spaces," <i>arXiv:2312.00752</i>, 2023.',
+    '[19] E. M. Smith et al., "Can You Put It All Together: Evaluating Conversational '
+    'Agents&#x27; Ability to Blend Skills," <i>ACL</i>, 2020.',
+]
+for r in refs:
+    story.append(P(r, ref_s))
+
+# =============================================================================
+# Build PDF
+# =============================================================================
+doc = SimpleDocTemplate(
+    OUT, pagesize=letter,
+    leftMargin=1.1*inch, rightMargin=1.1*inch,
+    topMargin=1.0*inch,  bottomMargin=1.0*inch,
+    title="Context Retention and Coherence in Multi-Turn Dialogue Systems",
+    author="Aditya Baheti"
+)
+doc.build(story)
+print(f"PDF written to {OUT}")
