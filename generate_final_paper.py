@@ -760,3 +760,102 @@ story.append(P(
     "I am replacing the model's nuanced context with a lossy compression that "
     "drops details the model would have used correctly on its own. That is why "
     "summarization scored below baseline (SSA 0.1723 vs 0.1776) on Qwen2.5."))
+story.append(P(
+    "The rise of keyword memory from rank 4 to rank 2 follows the same logic. "
+    "Keywords add topical highlights without replacing context. For an "
+    "instruction-tuned model that already filters context well, lightweight "
+    "additions (keywords, entities) help more than wholesale replacements "
+    "(summaries, truncation)."))
+
+story.append(H("6.3 Why the Adaptive Router Outperforms All Fixed Strategies", 2))
+story.append(P(
+    "Figure 5 (left panel) shows that no fixed strategy maintains its "
+    "advantage throughout a full conversation. Keyword memory scored SSA 0.238 "
+    "in early turns but dropped to 0.152 in middle turns -- a 36% relative "
+    "decline. The adaptive router scored 0.242 in early turns and declined "
+    "to only 0.176 in middle turns -- a 27% relative decline -- because it "
+    "shifted away from keyword memory as a primary strategy when the "
+    "conversation moved deeper."))
+story.append(P(
+    "This is not a coincidence. I designed the router's scoring table "
+    "specifically from the Track C data, which showed that entity memory "
+    "performs best in early turns. The router down-weights keyword memory "
+    "after turn 5 and up-weights entity tracking, which is why the mid- "
+    "conversation drop is smaller. The router is, in effect, applying what "
+    "I learned from Track C automatically at each turn."))
+story.append(P(
+    "A key practical advantage is speed. Because the router only blends "
+    "pre-assembled text strings with no additional model inference, it "
+    "runs in 63.2 seconds -- the same as the sliding-window baseline. "
+    "Summarization, by contrast, requires a DistilBART forward pass at "
+    "each turn and took 100.3 seconds, a 59% overhead. The router achieves "
+    "better results at zero additional cost."))
+
+story.append(H("6.4 Reliability Trade-offs", 2))
+story.append(P(
+    "On DialoGPT-small, entity memory is the most consistent strategy "
+    "(spread 0.152) even though summarization has a slightly higher mean. "
+    "If I had to deploy one strategy for a real tutoring application, where "
+    "a bad response can actively confuse a student, I would choose entity "
+    "memory over summarization for this model class. A steady 0.1058 is "
+    "more useful than a 0.1096 that occasionally collapses."))
+story.append(P(
+    "On Qwen2.5, keyword memory is the riskiest strategy (spread 0.425, "
+    "the highest of all six). Despite having the second-highest mean (0.1971), "
+    "its high variance means it sometimes does extremely well and sometimes "
+    "fails. The adaptive router (spread 0.368) performs better on both "
+    "dimensions simultaneously -- higher mean and lower spread -- making it "
+    "the unambiguous best choice for this model."))
+
+story.append(H("6.5 Limitations", 2))
+story.append(P(
+    "<b>Small Qwen2.5 sample size.</b> Track D used only 12 conversations "
+    "and 69 evaluations per strategy. The 95% confidence intervals in Table "
+    "6 are wide (for example, the router's CI is [0.177, 0.244]). The "
+    "rankings between the top strategies -- router, keyword, entity -- are "
+    "strong directional signals but not statistically conclusive. Running "
+    "the same experiment with 40 or more conversations would reduce the CI "
+    "width by roughly half and allow firmer conclusions."))
+story.append(P(
+    "<b>Short conversation length.</b> BlendedSkillTalk conversations are "
+    "mostly under 20 turns. Track C was designed to study three stages "
+    "(early, middle, late), but there were too few middle and late turns to "
+    "draw any conclusions about those stages. All Track C analysis is "
+    "restricted to early turns only."))
+story.append(P(
+    "<b>Automatic metrics only.</b> Liu et al. [13] showed that SSA, BLEU, "
+    "and ROUGE can disagree with human judgement in open-ended conversations. "
+    "A higher SSA does not guarantee that a human reading the responses would "
+    "find them more helpful or coherent. A human evaluation study with at "
+    "least 3 raters scoring 50 responses per strategy would be needed to "
+    "validate that the SSA gains I measured correspond to real improvements "
+    "in perceived quality."))
+story.append(P(
+    "<b>Only two models tested.</b> The strategy ranking reversal between "
+    "DialoGPT-small and Qwen2.5 is a strong finding, but it might be "
+    "specific to the particular difference between these two models "
+    "(dialogue-native vs. instruction-tuned). Testing on at least one "
+    "additional model in each category -- for example DialoGPT-medium [5] "
+    "and LLaMA-3-8B-Instruct -- would help confirm whether the pattern "
+    "generalizes to the broader model families."))
+story.append(SP(0.05))
+
+# =============================================================================
+# 7. CONCLUSION
+# =============================================================================
+story.append(H("7. Conclusion"))
+story.append(P(
+    "I started this study with a straightforward question: does it matter "
+    "how an AI manages the history of a conversation? Based on 2,043 total "
+    "evaluations across two models and six strategies, the answer is clearly "
+    "yes -- and the size of the effect is large enough to be practically "
+    "meaningful."))
+story.append(P(
+    "On DialoGPT-small, across 1,629 evaluations, summarization was the "
+    "best fixed strategy (SSA 0.1096, +6.15% over baseline). A context "
+    "window of 5 turns was optimal (SSA 0.1115, +13.0% over the "
+    "worst-performing size). Entity memory was the most consistent strategy "
+    "(spread 0.152 vs 0.202 for summarization), making it the safer choice "
+    "for applications where consistency matters more than peak performance. "
+    "All of these gains came from changing nothing about the model itself -- "
+    "only what text it received as input."))
