@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/
+experiment_log.txt
+test_config_override.json

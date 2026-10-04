@@ -5,7 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-BASE = "/Users/aditya/t2-ai-final-proj-3"
+BASE = os.path.dirname(os.path.abspath(__file__))
 
 # ── Data ──────────────────────────────────────────────────────────────────────
 with open(f"{BASE}/maximum_test_results.json") as f:

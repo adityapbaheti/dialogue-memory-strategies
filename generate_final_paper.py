@@ -11,7 +11,7 @@ from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
 from reportlab.lib.utils import ImageReader
 
-BASE = "/Users/aditya/t2-ai-final-proj-3"
+BASE = os.path.dirname(os.path.abspath(__file__))
 OUT  = os.path.join(BASE, "Aditya_Baheti_Final_Paper.pdf")
 
 styles = getSampleStyleSheet()

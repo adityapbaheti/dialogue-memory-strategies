@@ -1,0 +1,11 @@
+torch==2.9.1
+transformers==4.57.3
+sentence-transformers==5.1.2
+datasets==4.4.1
+nltk==3.9.2
+spacy==3.8.11
+rouge_score==0.1.2
+sacrebleu==2.5.1
+numpy==2.3.5
+matplotlib==3.10.7
+reportlab==4.5.1
